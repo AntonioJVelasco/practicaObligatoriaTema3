@@ -11,18 +11,23 @@ public class Vivienda {
     private String direccion;
     private int numeroMaxHuespedes;
     private double precioNoche;
+    private Reserva reserva1;
+    private Reserva reserva2;
 
     //Constructor
     public Vivienda(String nombre, String localidad, String direccion, int numeroMaxHuespedes, double precioNoche) {
         viviendasCreadas++; //actualizamos el contador viviendasCradas
-        identificador = viviendasCreadas; //Asignamos como ID el número de viviendas Creadas
+        identificador = viviendasCreadas; //Asignamos como ID el número de viviendas creadas
         this.nombre = nombre;
         this.localidad = localidad;
         this.direccion = direccion;
         this.numeroMaxHuespedes = numeroMaxHuespedes;
         this.precioNoche = precioNoche;
+        reserva1 = null;
+        reserva2 = null;
     }
 
+    //Getters y Setters
     public static int getViviendasCreadas() {
         return viviendasCreadas;
     }
@@ -77,6 +82,22 @@ public class Vivienda {
 
     public void setPrecioNoche(double precioNoche) {
         this.precioNoche = precioNoche;
+    }
+
+    public Reserva getReserva1() {
+        return reserva1;
+    }
+
+    public void setReserva1(Reserva reserva1) {
+        this.reserva1 = reserva1;
+    }
+
+    public Reserva getReserva2() {
+        return reserva2;
+    }
+
+    public void setReserva2(Reserva reserva2) {
+        this.reserva2 = reserva2;
     }
 
     //Otros metodos
@@ -142,5 +163,6 @@ public class Vivienda {
                 ", numeroMaxHuespedes=" + numeroMaxHuespedes +
                 ", precioNoche=" + precioNoche +
                 '}';
+        //TODO Pintar las reservas
     }
 }
