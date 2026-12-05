@@ -1,6 +1,6 @@
-package utils;
+package menus;
 
-public class MenusPracticas {
+public class Menus {
     public static String mostrarMenuPrincipal() {
         return """
                 ╔══════════════════════════════════════════════════════╗
