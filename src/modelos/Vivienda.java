@@ -152,6 +152,27 @@ public class Vivienda {
         return true;
     }
 
+    //Metodo que permite agregar una reserva a una vivienda
+    protected boolean agregarReserva(Reserva reserva) {
+        if (reserva1 == null) {
+            reserva1 = reserva;
+            return true;
+        }
+        if (reserva2 == null) {
+            reserva2 = reserva;
+            return true;
+        }
+        return false;
+        //Nunca deberia cumplirse esta condicion ya que se comprueba en el metodo crearVivienda de usuario
+        //Aún así no está de más dejarlo puesto por si algun dia se llama a este metodo desde otro sitio.
+    }
+
+    //Metodo que consulta si hay al menos un hueco de reserva en la vivienda
+    protected boolean hayHuecoReserva() {
+        if (reserva1 != null && reserva2 != null) return false;
+        return true;
+    }
+
     //Metodo toString
     @Override
     public String toString() {

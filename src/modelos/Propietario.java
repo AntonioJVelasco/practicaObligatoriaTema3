@@ -156,6 +156,19 @@ public class Propietario {
         return vivienda.cambiarPrecioNoche(nuevoPrecioNoche);
     }
 
+    //Metodo que devuelve (pinta) las reservas que tiene la vivienda del propietario
+    //TODO Pendiente de cambiar el metodo cuando hagamos los toString bien de cada reserva.
+    //TODO En función de como hagamos la presentación la estructura de este metodo puede cambiar.
+    public String verReservas() {
+        String pintaReservas = "";
+        if (vivienda != null && vivienda.getReserva1() != null) pintaReservas += vivienda.getReserva1().toString() + "\n";
+        if (vivienda != null && vivienda.getReserva2() != null) pintaReservas += vivienda.getReserva2().toString() + "\n";
+        if (vivienda != null && vivienda.getReserva1() == null && vivienda.getReserva2() == null)
+            pintaReservas += "No tienes ninguna reserva activa";
+        if (vivienda == null) pintaReservas += "No tienes ninguna vivienda registrada";
+        return pintaReservas;
+    }
+
     //Metodo toString
 
     @Override
