@@ -1,5 +1,7 @@
 package modelos;
 
+import java.time.LocalDate;
+
 public class Usuario {
 
     //Atributos de clase
@@ -120,6 +122,47 @@ public class Usuario {
         if (nuevoTelefono < 100000000 || nuevoTelefono > 999999999) return false;
         telefono = nuevoTelefono;
         return true;
+    }
+
+    //Metodo que crea una reserva para el usuario y para una vivienda en concreto
+    public boolean crearReserva(int noches, LocalDate fechaEntrada,int numeroHuespedes,Vivienda vivienda) {
+        //TODO Lo que entra en este constructor está ya validado previamente?
+        if (vivienda == null) return false; //Comprobamos que la vivienda no sea null
+        if (reserva1 == null && vivienda.hayHuecoReserva()) {
+            reserva1 = new Reserva(noches,fechaEntrada,numeroHuespedes,this,vivienda);
+            vivienda.agregarReserva(reserva1);
+            return true;
+        }
+        if (reserva2 == null && vivienda.hayHuecoReserva()) {
+            reserva2 = new Reserva(noches,fechaEntrada,numeroHuespedes,this,vivienda);
+            vivienda.agregarReserva(reserva2);
+            return true;
+        }
+        return false; //El usuario o la vivienda ya tienen 2 reservas
+    }
+
+    //Metodo que cancela una reserva del usuario
+    public boolean cancelarReserva(int id) {
+        if (reserva1 != null && reserva1.getIdentificador() == id) {
+            reserva1 = null;
+            return true;
+        }
+        if (reserva2 != null && reserva2.getIdentificador() == id) {
+            reserva2 = null;
+            return true;
+        }
+        return false;
+    }
+
+    //Metodo que devuelve (pinta) las reservas que tiene el usuario
+    //TODO Pendiente de cambiar el metodo cuando hagamos los toString bien de cada reserva.
+    //TODO En función de como hagamos la presentación la estructura de este metodo puede cambiar.
+    public String verReservas() {
+        String pintaReservas = "";
+        if (reserva1 != null) pintaReservas += reserva1.toString() + "\n";
+        if (reserva2 != null) pintaReservas += reserva2.toString() + "\n";
+        if (reserva1 == null && reserva2 == null) pintaReservas += "No tienes ninguna reserva activa";
+        return pintaReservas;
     }
 
     //Metodo toString
