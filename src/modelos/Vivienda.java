@@ -13,12 +13,9 @@ public class Vivienda {
     private double precioNoche;
 
     //Constructor
-
-
     public Vivienda(String nombre, String localidad, String direccion, int numeroMaxHuespedes, double precioNoche) {
         viviendasCreadas++; //actualizamos el contador viviendasCradas
         identificador = viviendasCreadas; //Asignamos como ID el número de viviendas Creadas
-        //Validamos que el nombre sea valido. Si no lo es lo ponemos como "NOMBRE NO VALIDO"
         this.nombre = nombre;
         this.localidad = localidad;
         this.direccion = direccion;
@@ -84,7 +81,7 @@ public class Vivienda {
 
     //Otros metodos
 
-    //todo decidir si al final vamos a validar ciertos aspectos en los distintos atributos o no se hace nada.
+    //TODO decidir si al final vamos a validar ciertos aspectos en los distintos atributos o no se hace nada.
 /*    //Metodo para validad el nombre de una vivienda
     protected boolean esNombreValido(String nombre) {
         nombre = nombre.trim(); //Limpiamos los espacios antes de realizar las validaciones
@@ -100,7 +97,7 @@ public class Vivienda {
 
     //Metodo para cambiar el nombre a una vivienda
     protected boolean cambiarNombre(String nuevoNombre) {
-        //if (!esNombreValido(nuevoNombre)) return false; todo decidir que hacemos con esto.
+        //if (!esNombreValido(nuevoNombre)) return false; TODO decidir que hacemos con esto.
         if (nuevoNombre.trim().isEmpty()) return false; //De momento dejo esto unicamente de condicion
         nombre = nuevoNombre;
         return true;
@@ -134,6 +131,7 @@ public class Vivienda {
         return true;
     }
 
+    //Metodo toString
     @Override
     public String toString() {
         return "Vivienda{" +
