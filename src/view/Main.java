@@ -1,6 +1,238 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+import menus.Menus;
+import modelos.Propietario;
+import modelos.Usuario;
+import utils.Utils;
+
 void main() {
 
+    //Variables
+    int opcionMenuPrincipal; //Variable que registra la opción escogida en el menú principal.
+    int opcionMenuAdministrador; //Variable que registra la opcion escogida en el menu de administrador
+    int opcionMenuUsuario; //Variable que registra la opcion escogida en el menu de usuario
+    int opcionMenuPropietario; //Variable que registra la opcion escogida en el menu de propietario
+    String emailUsuario, claveUsuario; //Variables para pedir por teclado los datos al usuario
+    String nombreAdmin = "root", claveAdmin = "root"; //Datos para acceder como admin
+    int tipoDeLogin; //Variable que controla el tipo de usuario logeado. -1 login incorrecto. 0 ADMIN. 1 USUARIO. 2 PROPIETARIO
+    boolean cerrarPrograma = false; //Variable que controla el cierre del programa. Solo accesible para administrador.
+
+    //Objetos de la clase Propietario y Usuario
+    Propietario propietario1 = null, propietario2 = null, propietarioLogeado;
+    Usuario usuario1 = null, usuario2 = null, usuarioLogeado;
+
+    //TODO HAY QUE CREAR LA OPCION DE SIMULAR DATOS. DE MOMENTO PONGO AQUI UN USUARIO Y UN PROPIETARIO
+    usuario1 = new Usuario("Antonio Velasco","antonio@gmail.com","1234",666555444);
+    propietario2 = new Propietario("Carlos Barroso","carlos@gmail.com","1234",666777888);
+
+    //Bucle principal que encierra el programa completo.
+    do {
+        Utils.limpiaPantalla();
+        opcionMenuPrincipal = Integer.parseInt(IO.readln(Menus.mostrarMenuPrincipal()));
+        Utils.limpiaPantalla();
+
+        //Reinicializamos alguna variables
+        tipoDeLogin = -1;
+        usuarioLogeado = null;
+        propietarioLogeado = null;
+
+        switch (opcionMenuPrincipal) {
+
+            case 1: //Login
+
+                IO.println(" ==== BIENVENIDO AL LOGIN ====");
+                IO.println();
+
+                //Pedimos los datos del login por teclado
+                emailUsuario = IO.readln("Introduce tu emaiL: ");
+                claveUsuario = IO.readln("Introduce tu clave: ");
+
+                //Comprobamos los datos del login y asignamos a variable
+
+                //Comprobamos si es el administrador
+                if (emailUsuario.equalsIgnoreCase(nombreAdmin) && claveUsuario.equals(claveAdmin)) {
+                    tipoDeLogin = 0; //tipoDeLogin asignado para el ADMIN
+                }
+                //Comprobamos si es el usuario1
+                if (usuario1 != null && emailUsuario.equalsIgnoreCase(usuario1.getEmail()) && claveUsuario.equals(usuario1.getClave())) {
+                    tipoDeLogin = 1; //tipoDeLogin asignado para un USUARIO
+                    usuarioLogeado = usuario1;
+                }
+                //Comprobamos si es el usuario2
+                if (usuario2 != null && emailUsuario.equalsIgnoreCase(usuario2.getEmail()) && claveUsuario.equals(usuario2.getClave())) {
+                    tipoDeLogin = 1; //tipoDeLogin asignado para un USUARIO
+                    usuarioLogeado = usuario2;
+                }
+                //Comprobamos si es el propietario1
+                if (propietario1 != null && emailUsuario.equalsIgnoreCase(propietario1.getEmail()) && claveUsuario.equals(propietario1.getClave())) {
+                    tipoDeLogin = 2; //tipoDeLogin asignado para un PROPIETARIO
+                    propietarioLogeado = propietario1;
+                }
+                //Comprobamos si es el propietario2
+                if (propietario2 != null && emailUsuario.equalsIgnoreCase(propietario2.getEmail()) && claveUsuario.equals(propietario2.getClave())) {
+                    tipoDeLogin = 2; //tipoDeLogin asignado para un PROPIETARIO
+                    propietarioLogeado = propietario2;
+                }
+
+                //Comprobamos si el login no ha sido valido
+                if (tipoDeLogin == -1) IO.println("Los datos no son correctos. Volviendo al menú principal.");
+
+                //Una vez logeados, tenemos guardado el tipo de login, y en caso de ser un usuario o un propietario
+                //Tenemos asignado en usuarioLogeado y propietarioLogeado el usuario/propietario correspondiente.
+                //Los menus de administrados, usuario y propietario como tal, los sacamos fuera del switch principal.
+
+                break;
+            case 2: //Registro
+                IO.println("Opcion 2 elegida");
+                break;
+            default: //Opción incorrecta
+                IO.println("La opción introducida no es correcta.");
+                break;
+        }
+
+        //Comprobamos si ha logeado un administrador
+        if (tipoDeLogin == 0) {
+
+            //Bucle del menu de administrador
+            do {
+                Utils.limpiaPantalla();
+                opcionMenuAdministrador = Integer.parseInt(IO.readln(Menus.mostrarMenuAdministrador(nombreAdmin)));
+                Utils.limpiaPantalla();
+
+                switch (opcionMenuAdministrador) {
+                    case 1: //Ver todas las viviendas de alquiler
+                        IO.println("Opcion 1 no implementada");
+                        break;
+                    case 2: //Ver todos los usuarios del sistema
+                        IO.println("Opcion 2 no implementada");
+                        break;
+                    case 3: //Ver todas las reservas de viviendas
+                        IO.println("Opcion 3 no implementada");
+                        break;
+                    case 4: //Cancelar una reserva
+                        IO.println("Opcion 4 no implementada");
+                        break;
+                    case 5: //Ver mi perfil
+                        IO.println("Opcion 5 no implementada");
+                        break;
+                    case 6: //Modificar mi perfil
+                        IO.println("Opcion 6 no implementada");
+                        break;
+                    case 7: //Cerrar sesión (volver al menú principal)
+                        IO.println("Sesión cerrada. Volviendo al menú principal.");
+                        break;
+                    case 8: //Apagar el programa
+                        cerrarPrograma = true;
+                        IO.println("Apagando el programa. Gracias por utilizarlo");
+                        break;
+                    default: //Opción incorrecta
+                        IO.println("La opción introducida no es correcta.");
+                        break;
+                }
+
+                //Cuando sea un cierre de sesión o apagar programa, no mostramos el pulse tecla para continuar.
+                if (opcionMenuAdministrador != 7 && opcionMenuAdministrador != 8) {
+                    IO.println();
+                    Utils.pulseTeclaParaContinuar();
+                }
+
+
+            } while (opcionMenuAdministrador != 7 && opcionMenuAdministrador != 8);
+
+        }
+
+        //Comprobamos si ha logeado un usuario
+        if (tipoDeLogin == 1) {
+
+            //Bucle del menu de usuario
+            do {
+
+                Utils.limpiaPantalla();
+                opcionMenuUsuario = Integer.parseInt(IO.readln(Menus.mostrarMenuUsuario(usuarioLogeado.getNombre())));
+                Utils.limpiaPantalla();
+
+                switch (opcionMenuUsuario) {
+                    case 1: //Busqueda de alojamientos
+                        IO.println("Opcion 1 no implementada");
+                        break;
+                    case 2: //Ver mis reservas
+                        IO.println("Opcion 2 no implementada");
+                        break;
+                    case 3: //Cancelar una reserva
+                        IO.println("Opcion 3 no implementada");
+                        break;
+                    case 4: //Ver mi perfil
+                        IO.println("Opcion 4 no implementada");
+                        break;
+                    case 5: //Modificar mi perfil
+                        IO.println("Opcion 5 no implementada");
+                        break;
+                    case 6: //Cerrar sesión (volver al menú principal)
+                        IO.println("Sesión cerrada. Volviendo al menú principal.");
+                        break;
+                    default: //Opción incorrecta
+                        IO.println("La opción introducida no es correcta.");
+                        break;
+                }
+
+                //Cuando sea un cierre de sesión, no mostramos el pulse tecla para continuar.
+                if (opcionMenuUsuario != 6) {
+                    IO.println();
+                    Utils.pulseTeclaParaContinuar();
+                }
+
+            } while (opcionMenuUsuario != 6);
+
+        }
+
+        //Comprobamos si ha logeado un propietario
+        if (tipoDeLogin == 2) {
+
+            //Bucle del menu de usuario
+            do {
+
+                Utils.limpiaPantalla();
+                opcionMenuPropietario = Integer.parseInt(IO.readln(Menus.mostrarMenuPropietario(propietarioLogeado.getNombre())));
+                Utils.limpiaPantalla();
+
+                switch (opcionMenuPropietario) {
+                    case 1: //Ver mis viviendas en alquiler
+                        IO.println("Opcion 1 no implementada");
+                        break;
+                    case 2: //Editar mis viviendas
+                        IO.println("Opcion 2 no implementada");
+                        break;
+                    case 3: //Ver las reservas de mis viviendas
+                        IO.println("Opcion 3 no implementada");
+                        break;
+                    case 4: //Establecer un periodo de no disponibilidad
+                        IO.println("Opcion 4 no implementada");
+                        break;
+                    case 5: //Ver mi perfil
+                        IO.println("Opcion 5 no implementada");
+                        break;
+                    case 6: //Modificar mi perfil
+                        IO.println("Opcion 6 no implementada");
+                        break;
+                    case 7: //Cerrar sesión (volver al menú principal)
+                        IO.println("Sesión cerrada. Volviendo al menú principal.");
+                        break;
+                    default: //Opción incorrecta
+                        IO.println("La opción introducida no es correcta.");
+                        break;
+                }
+
+                //Cuando sea un cierre de sesión, no mostramos el pulse tecla para continuar.
+                if (opcionMenuPropietario != 7) {
+                    IO.println();
+                    Utils.pulseTeclaParaContinuar();
+                }
+
+            } while (opcionMenuPropietario != 7);
+
+        }
+
+        IO.println();
+        if (!cerrarPrograma) Utils.pulseTeclaParaContinuar();
+
+    } while (!cerrarPrograma);
 
 }
