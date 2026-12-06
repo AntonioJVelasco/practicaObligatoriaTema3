@@ -30,15 +30,15 @@ public class Menus {
     public static String mostrarMenuUsuario(String nombreUsuario) {
         return """
                 ╔══════════════════════════════════════════════════════╗
-                ║  Bienvenido/a %-40s,  ║
+                ║  Bienvenido/a %-35s    ║
                 ║  Busque un alojamiento para sus próximas vacaciones  ║
                 ╠══════════════════════════════════════════════════════╣
-                ║                    MENÚ PRINCIPAL                    ║
+                ║                     MENÚ USUARIO                     ║
                 ╟──────────────────────────────────────────────────────╢
                 ║                                                      ║
                 ║   [1]  Búsqueda de alojamientos                      ║
                 ║   [2]  Ver mis reservas                              ║
-                ║   [3]  Modificar mis reservas                        ║
+                ║   [3]  Cancelar una reserva                          ║
                 ║   [4]  Ver mi perfil                                 ║
                 ║   [5]  Modificar mi perfil                           ║
                 ║                                                      ║
@@ -51,10 +51,10 @@ public class Menus {
     public static String mostrarMenuPropietario(String nombrePropietario) {
         return """
                 ╔══════════════════════════════════════════════════════╗
-                ║  Bienvenido/a %-40s,  ║
+                ║  Bienvenido/a %-35s    ║
                 ║  Gestione sus viviendas en alquiler                  ║
                 ╠══════════════════════════════════════════════════════╣
-                ║                    MENÚ PRINCIPAL                    ║
+                ║                   MENÚ PROPIETARIO                   ║
                 ╟──────────────────────────────────────────────────────╢
                 ║                                                      ║
                 ║   [1]  Ver mis viviendas en alquiler                 ║
@@ -73,10 +73,10 @@ public class Menus {
     public static String mostrarMenuAdministrador(String nombreAdministrador) {
         return """
                 ╔══════════════════════════════════════════════════════╗
-                ║  Bienvenido/a %-40s,  ║
+                ║  Bienvenido/a %-35s    ║
                 ║  Gestione su plataforma de reserva de alojamientos   ║
                 ╠══════════════════════════════════════════════════════╣
-                ║                    MENÚ PRINCIPAL                    ║
+                ║                  MENÚ ADMINISTRADOR                  ║
                 ╟──────────────────────────────────────────────────────╢
                 ║                                                      ║
                 ║   [1]  Ver todas las viviendas en alquiler           ║
@@ -85,10 +85,10 @@ public class Menus {
                 ║   [4]  Cancelar una reserva                          ║
                 ║   [5]  Ver mi perfil                                 ║
                 ║   [6]  Modificar mi perfil                           ║
-                ║   [7]  Apagar el programa                            ║
                 ║                                                      ║
                 ╟──────────────────────────────────────────────────────╢
-                ║   [8]  Cerrar sesión                                 ║
+                ║   [7]  Cerrar sesión                                 ║
+                ║   [8]  Apagar el programa                            ║
                 ╚══════════════════════════════════════════════════════╝
                 Seleccione una opción:\s""".formatted(nombreAdministrador);
     }

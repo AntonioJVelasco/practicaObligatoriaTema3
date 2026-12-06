@@ -18,6 +18,9 @@ public class Reserva {
     private int numeroHuespedes;
     private double precio;
 
+    // TODO quizas sea necesario crear una variable booleana esPeriodoNoDisponibilidad para cuando lo asigna un propietario
+    // TODO de esta manera podriamos controlar a la hora de pintar las reservas, si este tipo de resevas queremos pintarlas o no
+
 
 
     //Constructor
