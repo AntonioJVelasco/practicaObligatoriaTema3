@@ -21,7 +21,7 @@ void main() {
 
     //TODO HAY QUE CREAR LA OPCION DE SIMULAR DATOS. DE MOMENTO PONGO AQUI UN USUARIO Y UN PROPIETARIO
     usuario1 = new Usuario("Antonio Velasco","antonio@gmail.com","1234",666555444);
-    propietario2 = new Propietario("Carlos Barroso","carlos@gmail.com","1234",666777888);
+    propietario1 = new Propietario("Carlos Barroso","carlos@gmail.com","1234",666777888);
 
     //Bucle principal que encierra el programa completo.
     do {
