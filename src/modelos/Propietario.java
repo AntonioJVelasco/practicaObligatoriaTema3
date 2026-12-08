@@ -115,7 +115,7 @@ public class Propietario {
     //Metodo que pinta la vivienda de un propietario (en caso de que la haya creado)
     public String verVivienda() {
         if (vivienda == null) return "No hay viviendas creadas.";
-        return vivienda.toString();
+        return vivienda.pinta();
     }
 
     //Metodo que crea la vivienda de un propietario
@@ -161,17 +161,38 @@ public class Propietario {
     //TODO En función de como hagamos la presentación la estructura de este metodo puede cambiar.
     public String verReservas() {
         String pintaReservas = "";
-        if (vivienda != null && vivienda.getReserva1() != null) pintaReservas += vivienda.getReserva1().toString() + "\n";
-        if (vivienda != null && vivienda.getReserva2() != null) pintaReservas += vivienda.getReserva2().toString() + "\n";
+        if (vivienda != null && vivienda.getReserva1() != null) pintaReservas += "\n" + vivienda.getReserva1().pinta();
+        if (vivienda != null && vivienda.getReserva2() != null) pintaReservas += "\n" + vivienda.getReserva2().pinta();
         if (vivienda != null && vivienda.getReserva1() == null && vivienda.getReserva2() == null)
             pintaReservas += "No tienes ninguna reserva activa";
         if (vivienda == null) pintaReservas += "No tienes ninguna vivienda registrada";
         return pintaReservas;
     }
 
-    //Metodo toString
+    //Metodo que pinta un propietario
+    public String pinta() {
+        String titulo = "PROPIETARIO #" + identificador;
+        String infoVivienda = (vivienda == null)
+                ? "Sin vivienda asignada"
+                : vivienda.getNombre() + " - " + vivienda.getLocalidad()
+                + " (ID: " + vivienda.getIdentificador() + ")";
 
+        return """
+            ┌────────────────────────────────────────────────────────────────┐
+            │ %-62s │
+            ├────────────────────┬───────────────────────────────────────────┤
+            │ Nombre             │ %-41s │
+            │ Email              │ %-41s │
+            │ Teléfono           │ %-41d │
+            ├────────────────────┼───────────────────────────────────────────┤
+            │ Vivienda asignada  │ %-41s │
+            └────────────────────┴───────────────────────────────────────────┘
+            """.formatted(titulo, nombre, email, telefono, infoVivienda);
+    }
+
+    //Metodo toString
     @Override
+
     public String toString() {
         return "Propietario{" +
                 "identificador=" + identificador +
