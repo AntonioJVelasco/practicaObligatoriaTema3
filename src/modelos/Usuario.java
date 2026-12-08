@@ -159,10 +159,25 @@ public class Usuario {
     //TODO En función de como hagamos la presentación la estructura de este metodo puede cambiar.
     public String verReservas() {
         String pintaReservas = "";
-        if (reserva1 != null) pintaReservas += reserva1.toString() + "\n";
-        if (reserva2 != null) pintaReservas += reserva2.toString() + "\n";
+        if (reserva1 != null) pintaReservas += "\n" + reserva1.pinta();
+        if (reserva2 != null) pintaReservas += "\n" + reserva2.pinta();
         if (reserva1 == null && reserva2 == null) pintaReservas += "No tienes ninguna reserva activa";
         return pintaReservas;
+    }
+
+    //Metodo que pinta un usuario
+    public String pinta() {
+        String titulo = "USUARIO #" + identificador;
+
+        return """
+            ┌────────────────────────────────────────────────────────────────┐
+            │ %-62s │
+            ├────────────────────┬───────────────────────────────────────────┤
+            │ Nombre             │ %-41s │
+            │ Email              │ %-41s │
+            │ Teléfono           │ %-41d │
+            └────────────────────┴───────────────────────────────────────────┘
+            """.formatted(titulo, nombre, email, telefono);
     }
 
     //Metodo toString

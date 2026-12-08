@@ -173,6 +173,26 @@ public class Vivienda {
         return true;
     }
 
+    //Metodo que pinta una vivienda
+    public String pinta() {
+        String titulo = "ALOJAMIENTO #" + identificador;
+        String capacidad = numeroMaxHuespedes + (numeroMaxHuespedes == 1 ? " huésped máx." : " huéspedes máx.");
+        String precio = "%.2f € / noche".formatted(precioNoche);
+
+        return """
+            ┌────────────────────────────────────────────────────────────────┐
+            │ %-62s │
+            ├────────────────────┬───────────────────────────────────────────┤
+            │ Vivienda           │ %-41s │
+            │ Ubicación          │ %-41s │
+            │ Dirección          │ %-41s │
+            ├────────────────────┼───────────────────────────────────────────┤
+            │ Capacidad          │ %-41s │
+            │ Tarifa             │ %-41s │
+            └────────────────────┴───────────────────────────────────────────┘
+            """.formatted(titulo, nombre, localidad, direccion, capacidad, precio);
+    }
+
     //Metodo toString
     @Override
     public String toString() {

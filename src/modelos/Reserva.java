@@ -1,6 +1,7 @@
 package modelos;
 
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 
 public class Reserva {
 
@@ -120,9 +121,35 @@ public class Reserva {
 
     //Otros metodos
 
-    //Metodo toString
+    //Metodo que pinta una reserva
 
+    public String pinta() {
+        DateTimeFormatter formatoFecha = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+
+        String titulo = "RESERVA #" + identificador;
+        String infoVivienda = vivienda.getNombre() + " (ID: " + vivienda.getIdentificador() + ")";
+
+        return """
+            ┌────────────────────────────────────────────────────────────────┐
+            │ %-62s │
+            ├────────────────────┬───────────────────────────────────────────┤
+            │ Usuario            │ %-41s │
+            │ Vivienda           │ %-41s │
+            ├────────────────────┼───────────────────────────────────────────┤
+            │ Noches             │ %-41d │
+            │ Entrada            │ %-41s │
+            │ Salida             │ %-41s │
+            │ Huéspedes          │ %-41d │
+            ├────────────────────┼───────────────────────────────────────────┤
+            │ Precio total       │ %-41s │
+            └────────────────────┴───────────────────────────────────────────┘
+            """.formatted(titulo, usuario.getNombre(), infoVivienda, noches, fechaEntrada.format(formatoFecha),
+                fechaSalida.format(formatoFecha), numeroHuespedes, String.format("%,.2f €",precio));
+    }
+
+    //Metodo toString
     @Override
+
     public String toString() {
         return "Reserva{" +
                 "identificador=" + identificador +
