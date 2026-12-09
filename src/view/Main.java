@@ -112,6 +112,7 @@ void main() {
 
                 //Comprobamos ahora los propietarios
                 if (tipoDeRegistro == 2 && propietario1 != null && propietario2 != null) {
+                    IO.println();
                     IO.println("Se ha alcanzado el límite de propietarios registrados en el sistema.");
                     IO.println("No puedes registrar un nuevo propietario. Lo sentimos.");
                     esRegistroPosible = false;
@@ -142,6 +143,7 @@ void main() {
 
                     //Pasamos los usuarios y propietarios al metodo estatico para que pueda comparar con los correos de los mismos.
                     if (!Validaciones.esCorreoNoRepetido(emailUsuario,usuario1,usuario2,propietario1,propietario2)) {
+                        IO.println();
                         IO.println("El correo indicado ya está registrado en el sistema.");
                         IO.println("Revisa si el correo es correcto o ya se había registrado anteriormente.");
                         //Ponemos la bandera a false para que no le pida el resto de datos en el registro y vuelva al menú.
