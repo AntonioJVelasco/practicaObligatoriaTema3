@@ -1,6 +1,8 @@
 package menus;
 
 public class Menus {
+
+    //Menu principal
     public static String mostrarMenuPrincipal() {
         return """
                 ╔══════════════════════════════════════════════════════╗
@@ -27,6 +29,7 @@ public class Menus {
                 Seleccione una opcion:\s""";
     }
 
+    //Menu Usuario
     public static String mostrarMenuUsuario(String nombreUsuario) {
         return """
                 ╔══════════════════════════════════════════════════════╗
@@ -48,6 +51,7 @@ public class Menus {
                 Seleccione una opción:\s""".formatted(nombreUsuario);
     }
 
+    //Menu Propietario
     public static String mostrarMenuPropietario(String nombrePropietario) {
         return """
                 ╔══════════════════════════════════════════════════════╗
@@ -70,6 +74,7 @@ public class Menus {
                 Seleccione una opción:\s""".formatted(nombrePropietario);
     }
 
+    //Menu Administrador
     public static String mostrarMenuAdministrador(String nombreAdministrador) {
         return """
                 ╔══════════════════════════════════════════════════════╗
@@ -91,6 +96,22 @@ public class Menus {
                 ║   [8]  Apagar el programa                            ║
                 ╚══════════════════════════════════════════════════════╝
                 Seleccione una opción:\s""".formatted(nombreAdministrador);
+    }
+
+    //Menu de registro
+    public static String mostrarMenuRegistro() {
+        return """
+            ╔════════════════════════════════════════════╗
+            ║               MENÚ REGISTRO                ║
+            ╠════════════════════════════════════════════╣
+            ║                                            ║
+            ║    [1]  Registrar un usuario               ║
+            ║    [2]  Registrar un propietario           ║
+            ║                                            ║
+            ║────────────────────────────────────────────║
+            ║    [3]  Salir                              ║
+            ╚════════════════════════════════════════════╝
+            Seleccione una opción:\s""";
     }
 }
 
