@@ -2,6 +2,7 @@ import menus.Menus;
 import modelos.Propietario;
 import modelos.Usuario;
 import utils.Utils;
+import utils.Validaciones;
 
 void main() {
 
@@ -10,9 +11,12 @@ void main() {
     int opcionMenuAdministrador; //Variable que registra la opcion escogida en el menu de administrador
     int opcionMenuUsuario; //Variable que registra la opcion escogida en el menu de usuario
     int opcionMenuPropietario; //Variable que registra la opcion escogida en el menu de propietario
-    String emailUsuario, claveUsuario; //Variables para pedir por teclado los datos al usuario
+    String emailUsuario = "", nombreUsuario, claveUsuario; //Variables para pedir por teclado los datos al usuario
+    int telefonoUsuario; //Variables para pedir por teclado los datos al usuario
     String nombreAdmin = "root", claveAdmin = "root"; //Datos para acceder como admin
     int tipoDeLogin; //Variable que controla el tipo de usuario logeado. -1 login incorrecto. 0 ADMIN. 1 USUARIO. 2 PROPIETARIO
+    int tipoDeRegistro; //Variable que recoge si se va a registrar un usuario o un propietario (o salir)
+    boolean esRegistroPosible; //Variable que controla si hay usuarios o propietarios libres para poder hacer un registro.
     boolean cerrarPrograma = false; //Variable que controla el cierre del programa. Solo accesible para administrador.
 
     //Objetos de la clase Propietario y Usuario
@@ -33,6 +37,7 @@ void main() {
         tipoDeLogin = -1;
         usuarioLogeado = null;
         propietarioLogeado = null;
+        esRegistroPosible = true;
 
         switch (opcionMenuPrincipal) {
 
@@ -81,7 +86,108 @@ void main() {
 
                 break;
             case 2: //Registro
-                IO.println("Opcion 2 elegida");
+
+                //En primer lugar pedimos al usuario que tipo de registro quiere realizar
+                do {
+                    Utils.limpiaPantalla();
+                    tipoDeRegistro = Integer.parseInt(IO.readln(Menus.mostrarMenuRegistro()));
+
+                    if (tipoDeRegistro != 1 && tipoDeRegistro != 2 && tipoDeRegistro != 3) {
+                        IO.println("La opción introducida no es correcta.\n");
+                        Utils.pulseTeclaParaContinuar();
+                    };
+
+                } while (tipoDeRegistro != 1 && tipoDeRegistro != 2 && tipoDeRegistro != 3);
+
+                //A continuación comprobamos si hay usuarios o propietarios disponibles
+                //En caso de haberlos, asignamos a que usuario o propietario vamos a asignar el registro (1 o 2)
+
+                //Comprobamos primero los usuarios
+                if (tipoDeRegistro == 1 && usuario1 != null && usuario2 != null) {
+                    IO.println();
+                    IO.println("Se ha alcanzado el límite de usuarios registrados en el sistema.");
+                    IO.println("No puedes registrar un nuevo usuario. Lo sentimos.");
+                    esRegistroPosible = false;
+                }
+
+                //Comprobamos ahora los propietarios
+                if (tipoDeRegistro == 2 && propietario1 != null && propietario2 != null) {
+                    IO.println("Se ha alcanzado el límite de propietarios registrados en el sistema.");
+                    IO.println("No puedes registrar un nuevo propietario. Lo sentimos.");
+                    esRegistroPosible = false;
+                }
+
+                //Si venimos de la opcion 3 (salir) tambien asignamos esRegistroPosible como false, para simplificar logica.
+                if (tipoDeRegistro == 3) {
+                    IO.println("Volviendo al menú principal.");
+                    esRegistroPosible = false;
+                }
+
+                //Ahora comenzamos con la toma de datos. Iremos validando cada dato antes de llamar al constructor correspondiente.
+                //Cuando llamemos al constructor los 4 datos (que son comunes para usuario y propietario) estarán validados.
+                if (esRegistroPosible) {
+                    Utils.limpiaPantalla();
+
+                    if (tipoDeRegistro == 1) IO.println("Bienvenido al formulario para registrar un usuario.");
+                    if (tipoDeRegistro == 2) IO.println("Bienvenido al formulario para registrar un propietario");
+                    IO.println("________________________________________________________");
+                    IO.println();
+
+                    //Pedimos un correo y lo validamos
+                    do {
+                        emailUsuario = IO.readln("Introduce tu email: ");
+                        if (!Validaciones.validarCorreo(emailUsuario))
+                            IO.println("El email introducido no es un email de registro válido. Pruebe con otro distinto.");
+                    } while (!Validaciones.validarCorreo(emailUsuario));
+
+                    //Pasamos los usuarios y propietarios al metodo estatico para que pueda comparar con los correos de los mismos.
+                    if (!Validaciones.esCorreoNoRepetido(emailUsuario,usuario1,usuario2,propietario1,propietario2)) {
+                        IO.println("El correo indicado ya está registrado en el sistema.");
+                        IO.println("Revisa si el correo es correcto o ya se había registrado anteriormente.");
+                        //Ponemos la bandera a false para que no le pida el resto de datos en el registro y vuelva al menú.
+                        esRegistroPosible = false;
+                    }
+                }
+
+                //Vuelvo a repetir la misma condición para que a partir de aqui, solo entre si se cumplen los requisitos
+                //Anteriores y además el correo no es un correo ya existente en el programa
+                if (esRegistroPosible) {
+
+                    //Pedimos un nombre y lo validamos
+                    do {
+                        nombreUsuario = IO.readln("Introduce tu nombre: ");
+                        if (!Validaciones.validarNombre(nombreUsuario))
+                            IO.println("El nombre introducido no es válido. Pruebe con otro distinto.");
+                    } while (!Validaciones.validarNombre(nombreUsuario));
+
+                    //Pedimos una clave y la validamos
+                    do {
+                        claveUsuario = IO.readln("Introduce tu clave: ");
+                        if (!Validaciones.validarClave(claveUsuario))
+                            IO.println("La clave introducida no es válida. Pruebe con otra distinta.");
+                    } while (!Validaciones.validarClave(claveUsuario));
+
+                    //Pedimos un telefono y lo validamos
+                    do {
+                        telefonoUsuario = Integer.parseInt(IO.readln("Introduce tu teléfono: "));
+                        if (!Validaciones.validarTelefono(telefonoUsuario))
+                            IO.println("El teléfono introducido no es válido. Pruebe con otro distinto.");
+                    } while (!Validaciones.validarTelefono(telefonoUsuario));
+
+                    //Ahora procedemos a crear el usuario o el propietario
+                    if (tipoDeRegistro == 1) {
+                        if (usuario1 == null) usuario1 = new Usuario(nombreUsuario,emailUsuario,claveUsuario,telefonoUsuario);
+                        else usuario2 = new Usuario(nombreUsuario,emailUsuario,claveUsuario,telefonoUsuario);
+                        IO.println("\nUsuario registrado correctamente.");
+                    }
+                    if (tipoDeRegistro == 2) {
+                        if (propietario1 == null) propietario1 = new Propietario(nombreUsuario,emailUsuario,claveUsuario,telefonoUsuario);
+                        else propietario2 = new Propietario(nombreUsuario,emailUsuario,claveUsuario,telefonoUsuario);
+                        IO.println("\nPropietario registrado correctamente");
+                    }
+                }
+
+
                 break;
             default: //Opción incorrecta
                 IO.println("La opción introducida no es correcta.");
