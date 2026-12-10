@@ -24,8 +24,8 @@ void main() {
     Usuario usuario1 = null, usuario2 = null, usuarioLogeado;
 
     //TODO HAY QUE CREAR LA OPCION DE SIMULAR DATOS. DE MOMENTO PONGO AQUI UN USUARIO Y UN PROPIETARIO
-    usuario1 = new Usuario("Antonio Velasco","antonio@gmail.com","1234",666555444);
-    propietario1 = new Propietario("Carlos Barroso","carlos@gmail.com","1234",666777888);
+    usuario1 = new Usuario("Antonio Velasco", "antonio@gmail.com", "1234", 666555444);
+    propietario1 = new Propietario("Carlos Barroso", "carlos@gmail.com", "1234", 666777888);
 
     //Bucle principal que encierra el programa completo.
     do {
@@ -95,7 +95,8 @@ void main() {
                     if (tipoDeRegistro != 1 && tipoDeRegistro != 2 && tipoDeRegistro != 3) {
                         IO.println("La opción introducida no es correcta.\n");
                         Utils.pulseTeclaParaContinuar();
-                    };
+                    }
+                    ;
 
                 } while (tipoDeRegistro != 1 && tipoDeRegistro != 2 && tipoDeRegistro != 3);
 
@@ -142,7 +143,7 @@ void main() {
                     } while (!Validaciones.validarCorreo(emailUsuario));
 
                     //Pasamos los usuarios y propietarios al metodo estatico para que pueda comparar con los correos de los mismos.
-                    if (!Validaciones.esCorreoNoRepetido(emailUsuario,usuario1,usuario2,propietario1,propietario2)) {
+                    if (!Validaciones.esCorreoNoRepetido(emailUsuario, usuario1, usuario2, propietario1, propietario2)) {
                         IO.println();
                         IO.println("El correo indicado ya está registrado en el sistema.");
                         IO.println("Revisa si el correo es correcto o ya se había registrado anteriormente.");
@@ -178,13 +179,15 @@ void main() {
 
                     //Ahora procedemos a crear el usuario o el propietario
                     if (tipoDeRegistro == 1) {
-                        if (usuario1 == null) usuario1 = new Usuario(nombreUsuario,emailUsuario,claveUsuario,telefonoUsuario);
-                        else usuario2 = new Usuario(nombreUsuario,emailUsuario,claveUsuario,telefonoUsuario);
+                        if (usuario1 == null)
+                            usuario1 = new Usuario(nombreUsuario, emailUsuario, claveUsuario, telefonoUsuario);
+                        else usuario2 = new Usuario(nombreUsuario, emailUsuario, claveUsuario, telefonoUsuario);
                         IO.println("\nUsuario registrado correctamente.");
                     }
                     if (tipoDeRegistro == 2) {
-                        if (propietario1 == null) propietario1 = new Propietario(nombreUsuario,emailUsuario,claveUsuario,telefonoUsuario);
-                        else propietario2 = new Propietario(nombreUsuario,emailUsuario,claveUsuario,telefonoUsuario);
+                        if (propietario1 == null)
+                            propietario1 = new Propietario(nombreUsuario, emailUsuario, claveUsuario, telefonoUsuario);
+                        else propietario2 = new Propietario(nombreUsuario, emailUsuario, claveUsuario, telefonoUsuario);
                         IO.println("\nPropietario registrado correctamente");
                     }
                 }
@@ -207,7 +210,28 @@ void main() {
 
                 switch (opcionMenuAdministrador) {
                     case 1: //Ver todas las viviendas de alquiler
-                        IO.println("Opcion 1 no implementada");
+                        //Creamos una variable para ver si hay viviendas.
+                        boolean hayVivienda = false;
+                        boolean existePropietario = false;
+                        //Comprobamos que existen los propietarios.
+
+                        if (propietario1 != null) {
+                            existePropietario = true;
+                            if (propietario1.getVivienda() == null) {
+                                hayVivienda = true;
+                                IO.println(propietario1.verVivienda());
+                            }
+                        }
+                        if (propietario2 != null) {
+
+                            existePropietario = true;
+                            if (propietario2.getVivienda() != null) {
+                                hayVivienda = true;
+                                IO.println(propietario2.verVivienda());
+                            }
+                        }
+                        if (!existePropietario) IO.println("No hay propietarios registrados");
+                        if (!hayVivienda) IO.println("No hay viviendas en alquiler");
                         break;
                     case 2: //Ver todos los usuarios del sistema
                         IO.println("Opcion 2 no implementada");
