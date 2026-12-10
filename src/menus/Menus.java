@@ -113,5 +113,20 @@ public class Menus {
             ╚════════════════════════════════════════════╝
             Seleccione una opción:\s""";
     }
+    //Menu que muestrar los usuarios/propietarios registrados.
+    public static String mostrarUsuariosRegistrados () {
+        return """
+            ╔════════════════════════════════════════════╗
+            ║               MENÚ ADMINISTRADOR           ║
+            ╠════════════════════════════════════════════╣
+            ║                                            ║
+            ║    [1]  Ver usuarios Registrados.          ║
+            ║    [2]  Ver propietarios registrados.      ║
+            ║                                            ║
+            ║────────────────────────────────────────────║
+            ║    [3]  Salir                              ║
+            ╚════════════════════════════════════════════╝
+            Seleccione una opción:\s""";
+    }
 }
 

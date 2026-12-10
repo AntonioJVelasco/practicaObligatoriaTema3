@@ -234,7 +234,37 @@ void main() {
                         if (!hayVivienda) IO.println("No hay viviendas en alquiler");
                         break;
                     case 2: //Ver todos los usuarios del sistema
-                        IO.println("Opcion 2 no implementada");
+                        int op = 0;
+
+                        do {
+                            op = Integer.parseInt(IO.readln(Menus.mostrarUsuariosRegistrados()));
+
+
+                            switch (op) {
+
+                                case 1:
+                                    //Comprobamos que existen usuarios registrados si es que sí los mostramos.
+                                    if (usuario1 == null && usuario2 == null)
+                                        IO.println("No hay ningún usuario registrado");
+                                    if (usuario1 != null) IO.println(usuario1.pinta());
+                                    if (usuario2 != null) IO.println(usuario2.pinta());
+
+                                    break;
+                                case 2:
+                                    //Comprobamos que existen propietarios registrados si es que sí los mostramos.
+                                    if (propietario1 == null && propietario2 == null)
+                                        IO.println("No hay ningún propietario registrado");
+                                    if (propietario1 != null) IO.println(propietario1.pinta());
+                                    if (propietario2 != null)  IO.println(propietario2.pinta());
+
+                                    break;
+                                case 3:
+                                    break;
+                                default:
+                                    IO.println("Opción no valida");
+                                    break;
+                            }
+                        } while (op != 3);
                         break;
                     case 3: //Ver todas las reservas de viviendas
                         IO.println("Opcion 3 no implementada");
