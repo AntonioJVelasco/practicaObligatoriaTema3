@@ -26,6 +26,8 @@ void main() {
     //TODO HAY QUE CREAR LA OPCION DE SIMULAR DATOS. DE MOMENTO PONGO AQUI UN USUARIO Y UN PROPIETARIO
     usuario1 = new Usuario("Antonio Velasco", "antonio@gmail.com", "1234", 666555444);
     propietario1 = new Propietario("Carlos Barroso", "carlos@gmail.com", "1234", 666777888);
+    propietario1.crearVivienda("Casa", "Martos", "Calle sin nombre", 5, 40);
+    //usuario1.crearReserva(4, LocalDate.now(), 4, propietario1.getVivienda());
 
     //Bucle principal que encierra el programa completo.
     do {
@@ -255,7 +257,7 @@ void main() {
                                     if (propietario1 == null && propietario2 == null)
                                         IO.println("No hay ningún propietario registrado");
                                     if (propietario1 != null) IO.println(propietario1.pinta());
-                                    if (propietario2 != null)  IO.println(propietario2.pinta());
+                                    if (propietario2 != null) IO.println(propietario2.pinta());
 
                                     break;
                                 case 3:
@@ -267,7 +269,19 @@ void main() {
                         } while (op != 3);
                         break;
                     case 3: //Ver todas las reservas de viviendas
-                        IO.println("Opcion 3 no implementada");
+                        boolean hayReservas = false;
+                        if (propietario1 == null && propietario2 == null) IO.println("No existen propietarios");
+                        if (propietario1 != null && propietario1.getVivienda() != null){
+                            IO.println(propietario1.verReservas());
+                            hayReservas = true;
+                        }
+
+                        if (propietario2 != null && propietario2.getVivienda() != null){
+                            IO.println(propietario2.verReservas());
+                            hayReservas = true;
+                        }
+
+                        if (!hayReservas) IO.println("No hay reserva registrada");
                         break;
                     case 4: //Cancelar una reserva
                         IO.println("Opcion 4 no implementada");
