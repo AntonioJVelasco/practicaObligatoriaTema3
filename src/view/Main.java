@@ -221,7 +221,7 @@ void main() {
 
                         if (propietario1 != null) {
                             existePropietario = true;
-                            if (propietario1.getVivienda() == null) {
+                            if (propietario1.getVivienda() != null) {
                                 hayVivienda = true;
                                 IO.println(propietario1.verVivienda());
                             }
