@@ -129,7 +129,7 @@ public class Menus {
             Seleccione una opción:\s""";
     }
 
-    public static String menuPerfilAdministrador(){
+    public static String menuPerfilAdministrador() {
         return """
                 ╔════════════════════════════════════════════╗
                 ║           MENÚ ADMINISTRADOR               ║
@@ -145,6 +145,7 @@ public class Menus {
                 Seleccione un Campo que quieras modificar:\\s""\"
                 
                 """;
+    }
     //Menu que muestra las opciones para editar una vivienda de un propietario
     public static String menuMenuEditarViviendas() {
         return """

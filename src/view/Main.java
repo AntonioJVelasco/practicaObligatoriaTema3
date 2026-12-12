@@ -196,14 +196,11 @@ void main() {
                         IO.println("\nPropietario registrado correctamente");
                     }
                 }
-
-
                 break;
             default: //Opción incorrecta
                 IO.println("La opción introducida no es correcta.");
                 break;
         }
-
         //Comprobamos si ha logeado un administrador
         if (tipoDeLogin == 0) {
 
@@ -244,7 +241,6 @@ void main() {
                         do {
                             op = Integer.parseInt(IO.readln(Menus.mostrarUsuariosRegistrados()));
 
-
                             switch (op) {
 
                                 case 1:
@@ -259,7 +255,6 @@ void main() {
                                         Utils.limpiaPantalla();
                                         IO.println(usuario2.pinta());
                                     }
-
                                     break;
                                 case 2:
                                     //Comprobamos que existen propietarios registrados si es que sí los mostramos.
@@ -273,7 +268,6 @@ void main() {
                                         Utils.limpiaPantalla();
                                         IO.println(propietario2.pinta());
                                     }
-
                                     break;
                                 case 3:
                                     break;
@@ -605,7 +599,6 @@ void main() {
                 }
 
             } while (opcionMenuUsuario != 6);
-
         }
 
         //Comprobamos si ha logeado un propietario
@@ -752,7 +745,6 @@ void main() {
                                         break;
 
                                 }
-
                                 IO.println();
                                 if (op != 6) Utils.pulseTeclaParaContinuar();
 
