@@ -1,6 +1,8 @@
 import menus.Menus;
 import modelos.Propietario;
+import modelos.Reserva;
 import modelos.Usuario;
+import modelos.Vivienda;
 import utils.Utils;
 import utils.Validaciones;
 
@@ -27,7 +29,7 @@ void main() {
     usuario1 = new Usuario("Antonio Velasco", "antonio@gmail.com", "1234", 666555444);
     propietario1 = new Propietario("Carlos Barroso", "carlos@gmail.com", "1234", 666777888);
     propietario1.crearVivienda("Casa", "Martos", "Calle sin nombre", 5, 40);
-    //usuario1.crearReserva(4, LocalDate.now(), 4, propietario1.getVivienda());
+    usuario1.crearReserva(4, LocalDate.now(), 4, propietario1.getVivienda());
 
     //Bucle principal que encierra el programa completo.
     do {
@@ -219,7 +221,7 @@ void main() {
 
                         if (propietario1 != null) {
                             existePropietario = true;
-                            if (propietario1.getVivienda() == null) {
+                            if (propietario1.getVivienda() != null) {
                                 hayVivienda = true;
                                 IO.println(propietario1.verVivienda());
                             }
@@ -271,12 +273,12 @@ void main() {
                     case 3: //Ver todas las reservas de viviendas
                         boolean hayReservas = false;
                         if (propietario1 == null && propietario2 == null) IO.println("No existen propietarios");
-                        if (propietario1 != null && propietario1.getVivienda() != null){
+                        if (propietario1 != null && propietario1.getVivienda() != null) {
                             IO.println(propietario1.verReservas());
                             hayReservas = true;
                         }
 
-                        if (propietario2 != null && propietario2.getVivienda() != null){
+                        if (propietario2 != null && propietario2.getVivienda() != null) {
                             IO.println(propietario2.verReservas());
                             hayReservas = true;
                         }
@@ -284,7 +286,91 @@ void main() {
                         if (!hayReservas) IO.println("No hay reserva registrada");
                         break;
                     case 4: //Cancelar una reserva
-                        IO.println("Opcion 4 no implementada");
+
+                        boolean usuarioExiste = false;
+                        boolean existeReserva = false;
+                        int idReserva = 0;
+                        int idUsario = 0;
+                        Usuario usuarioEncontrado = null;
+                        Reserva reservaEncontrada = null;
+                        //Comprobamos que existe al menos un usuario encontraro
+                        if ( usuario1 == null && usuario2 == null){
+                            IO.println("No hay usuarios registrados en el sistema.");
+                            break;
+                        }
+
+                        //Pedimos el ID del usuario.
+
+                        idUsario = Integer.parseInt(IO.readln("Introduce el ID del usuario: "));
+
+                        if (usuario1 != null && usuario1.getIdentificador() == idUsario){
+                            usuarioEncontrado = usuario1;
+                        } else if (usuario2 != null && usuario2.getIdentificador() == idUsario) {
+                            usuarioEncontrado = usuario2;
+                        }
+
+                        //Informamos si no encontramos ningún usuario que coincida con ese ID
+
+                        if ( usuarioEncontrado == null){
+                            IO.println("No exite Usuarios con el ID: %d".formatted(idUsario));
+                            break;
+                        }
+
+                        //Comprobamos que el usuario tiene reservas
+
+                        if ( usuarioEncontrado.getReserva1() == null && usuarioEncontrado.getReserva2() == null){
+                            IO.println("El usuario: %s no tiene reservas.".formatted(usuarioEncontrado.getNombre()));
+                            break;
+                        }
+
+                        //Mostramos las reservas que tiene el usuario encontrado.
+
+                        IO.println(usuarioEncontrado.verReservas());
+
+                        idReserva = Integer.parseInt(IO.readln("Introduce el ID de la reserva: "));
+                        //Vamos a buscar esa reserva y guardarla en un objeto tipo reserva para trabajar con ella
+                        if ( usuarioEncontrado.getReserva1() != null && usuarioEncontrado.getReserva1().getIdentificador() == idReserva){
+                            reservaEncontrada = usuarioEncontrado.getReserva1();
+                        } else if (usuarioEncontrado.getReserva2() != null && usuarioEncontrado.getReserva2().getIdentificador() == idReserva) {
+                            reservaEncontrada = usuarioEncontrado.getReserva2();
+                        }
+                        //Si no encontramos ninguna reserva informamos.
+                        if (reservaEncontrada == null){
+                            IO.println("No se ha encontrado ninguna reserva con el ID: %d.".formatted(idReserva));
+                            break;
+                        }
+
+                        //Una vez encontrada la reserva confirmamos al usuario si quiere cancelarla y la cancelamos tanto del usuario como de la reserva.
+
+                        String respuestaCancelacion = IO.readln("¿Estás seguro que quieres cancelar la reserva? (Si/No): ");
+
+                        if ( respuestaCancelacion.equalsIgnoreCase("si") || respuestaCancelacion.equalsIgnoreCase("s")){
+                            // Almacenamos la Vivienda que está asociada a esa reserva.
+
+                            Vivienda viviendaEncontrada = reservaEncontrada.getVivienda();
+                            //Si Existe esa vivienda...
+                            if ( viviendaEncontrada != null){
+                                if ( viviendaEncontrada.getReserva1() != null && viviendaEncontrada.getReserva1().getIdentificador() == idReserva ){
+                                    //Seteamos la reserva a nulo
+                                 viviendaEncontrada.setReserva1(null);
+                                } else if (viviendaEncontrada.getReserva2() != null && viviendaEncontrada.getReserva2().getIdentificador() == idReserva) {
+                                    //Seteamos la otra reserva a nulo
+                                 viviendaEncontrada.setReserva2(null);
+                                }
+                            }
+                            //Creamos una bandera que nos indique si la cancelación de la reserva ha sido correcta.
+
+                            boolean cancelaEnUsuario = usuarioEncontrado.cancelarReserva(idReserva);
+
+                            if (cancelaEnUsuario){
+                                IO.println("Cancelación de la reserva realizada correctamente");
+                            }else{
+                                IO.println("No se ha podido cancelar la reserva");
+                            }
+
+                        }else {
+                            IO.println("Cancelación abortada");
+                        }
                         break;
                     case 5: //Ver mi perfil
                         IO.println("Opcion 5 no implementada");
