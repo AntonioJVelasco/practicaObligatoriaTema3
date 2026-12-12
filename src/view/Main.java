@@ -251,11 +251,11 @@ void main() {
                                     //Comprobamos que existen usuarios registrados si es que sí los mostramos.
                                     if (usuario1 == null && usuario2 == null)
                                         IO.println("No hay ningún usuario registrado");
-                                    if (usuario1 != null){
+                                    if (usuario1 != null) {
                                         Utils.limpiaPantalla();
                                         IO.println(usuario1.pinta());
                                     }
-                                    if (usuario2 != null){
+                                    if (usuario2 != null) {
                                         Utils.limpiaPantalla();
                                         IO.println(usuario2.pinta());
                                     }
@@ -265,7 +265,7 @@ void main() {
                                     //Comprobamos que existen propietarios registrados si es que sí los mostramos.
                                     if (propietario1 == null && propietario2 == null)
                                         IO.println("No hay ningún propietario registrado");
-                                    if (propietario1 != null){
+                                    if (propietario1 != null) {
                                         Utils.limpiaPantalla();
                                         IO.println(propietario1.pinta());
                                     }
@@ -281,7 +281,7 @@ void main() {
                                     IO.println("Opción no valida");
                                     break;
                             }
-                            if (op!= 3){
+                            if (op != 3) {
                                 IO.println();
                                 Utils.pulseTeclaParaContinuar();
                                 Utils.limpiaPantalla();
@@ -314,7 +314,7 @@ void main() {
                         Usuario usuarioEncontrado = null;
                         Reserva reservaEncontrada = null;
                         //Comprobamos que existe al menos un usuario encontraro
-                        if ( usuario1 == null && usuario2 == null){
+                        if (usuario1 == null && usuario2 == null) {
                             IO.println("No hay usuarios registrados en el sistema.");
                             break;
                         }
@@ -323,7 +323,7 @@ void main() {
 
                         idUsario = Integer.parseInt(IO.readln("Introduce el ID del usuario: "));
 
-                        if (usuario1 != null && usuario1.getIdentificador() == idUsario){
+                        if (usuario1 != null && usuario1.getIdentificador() == idUsario) {
                             usuarioEncontrado = usuario1;
                         } else if (usuario2 != null && usuario2.getIdentificador() == idUsario) {
                             usuarioEncontrado = usuario2;
@@ -331,14 +331,14 @@ void main() {
 
                         //Informamos si no encontramos ningún usuario que coincida con ese ID
 
-                        if ( usuarioEncontrado == null){
+                        if (usuarioEncontrado == null) {
                             IO.println("No exite Usuarios con el ID: %d".formatted(idUsario));
                             break;
                         }
 
                         //Comprobamos que el usuario tiene reservas
 
-                        if ( usuarioEncontrado.getReserva1() == null && usuarioEncontrado.getReserva2() == null){
+                        if (usuarioEncontrado.getReserva1() == null && usuarioEncontrado.getReserva2() == null) {
                             IO.println("El usuario: %s no tiene reservas.".formatted(usuarioEncontrado.getNombre()));
                             break;
                         }
@@ -349,13 +349,13 @@ void main() {
 
                         idReserva = Integer.parseInt(IO.readln("Introduce el ID de la reserva: "));
                         //Vamos a buscar esa reserva y guardarla en un objeto tipo reserva para trabajar con ella
-                        if ( usuarioEncontrado.getReserva1() != null && usuarioEncontrado.getReserva1().getIdentificador() == idReserva){
+                        if (usuarioEncontrado.getReserva1() != null && usuarioEncontrado.getReserva1().getIdentificador() == idReserva) {
                             reservaEncontrada = usuarioEncontrado.getReserva1();
                         } else if (usuarioEncontrado.getReserva2() != null && usuarioEncontrado.getReserva2().getIdentificador() == idReserva) {
                             reservaEncontrada = usuarioEncontrado.getReserva2();
                         }
                         //Si no encontramos ninguna reserva informamos.
-                        if (reservaEncontrada == null){
+                        if (reservaEncontrada == null) {
                             IO.println("No se ha encontrado ninguna reserva con el ID: %d.".formatted(idReserva));
                             break;
                         }
@@ -364,31 +364,31 @@ void main() {
 
                         String respuestaCancelacion = IO.readln("¿Estás seguro que quieres cancelar la reserva? (Si/No): ");
 
-                        if ( respuestaCancelacion.equalsIgnoreCase("si") || respuestaCancelacion.equalsIgnoreCase("s")){
+                        if (respuestaCancelacion.equalsIgnoreCase("si") || respuestaCancelacion.equalsIgnoreCase("s")) {
                             // Almacenamos la Vivienda que está asociada a esa reserva.
 
                             Vivienda viviendaEncontrada = reservaEncontrada.getVivienda();
                             //Si Existe esa vivienda...
-                            if ( viviendaEncontrada != null){
-                                if ( viviendaEncontrada.getReserva1() != null && viviendaEncontrada.getReserva1().getIdentificador() == idReserva ){
+                            if (viviendaEncontrada != null) {
+                                if (viviendaEncontrada.getReserva1() != null && viviendaEncontrada.getReserva1().getIdentificador() == idReserva) {
                                     //Seteamos la reserva a nulo
-                                 viviendaEncontrada.setReserva1(null);
+                                    viviendaEncontrada.setReserva1(null);
                                 } else if (viviendaEncontrada.getReserva2() != null && viviendaEncontrada.getReserva2().getIdentificador() == idReserva) {
                                     //Seteamos la otra reserva a nulo
-                                 viviendaEncontrada.setReserva2(null);
+                                    viviendaEncontrada.setReserva2(null);
                                 }
                             }
                             //Creamos una bandera que nos indique si la cancelación de la reserva ha sido correcta.
 
                             boolean cancelaEnUsuario = usuarioEncontrado.cancelarReserva(idReserva);
 
-                            if (cancelaEnUsuario){
+                            if (cancelaEnUsuario) {
                                 IO.println("Cancelación de la reserva realizada correctamente");
-                            }else{
+                            } else {
                                 IO.println("No se ha podido cancelar la reserva");
                             }
 
-                        }else {
+                        } else {
                             IO.println("Cancelación abortada");
                         }
                         break;
@@ -400,15 +400,146 @@ void main() {
                                 ║          INFORMACION ADMINISTRADOR         ║
                                 ╠════════════════════════════════════════════╣
                                 ║                                            ║
-                                ║   Nombre del adminitrador: %s            ║
-                                ║   Telefono del administrador: %d    ║
+                                ║   Nombre del administrador: %s            ║
+                                ║   Teléfono del administrador: %d    ║
                                 ║   Correo del administrador: %s ║
                                 ║                                            ║
                                 ╚════════════════════════════════════════════╝
-                                """.formatted(nombreAdmin,telAdmin,correoAdmin));
+                                """.formatted(nombreAdmin, telAdmin, correoAdmin));
                         break;
                     case 6: //Modificar mi perfil
-                        IO.println("Opcion 6 no implementada");
+                        int opModificarPerfil = 0;
+                        //todo Decidir si creamos un flujo infinito hasta que el usuario ponga bien los datos.
+                        do {
+                            opModificarPerfil = Integer.parseInt(IO.readln(Menus.menuPerfilAdministrador()));
+                            switch (opModificarPerfil) {
+                                case 1:
+                                    //Opción para modificar el nombre del administrador
+                                    String nombreAdministrador, nuevoNombreAdministrador, repeticionNuevoNombreAdministrador;
+                                    //Primero pedimos el nombre actual
+                                    nombreAdministrador = IO.readln("Introduce el nombre actual: ");
+                                    //Comparamos si el nombre introducido es el nombre que tiene el administrador
+                                    if (nombreAdministrador.equalsIgnoreCase(nombreAdmin)) {
+                                        //Si coincide le pedimos que ingrese el nuevo nombre
+                                        nuevoNombreAdministrador = IO.readln("Introduce el nuevo nombre: ");
+                                        repeticionNuevoNombreAdministrador = IO.readln("Vuelve a introducir el nuevo nombre: ");
+                                        //Si coincide las dos peticiones
+                                        if (nuevoNombreAdministrador.equalsIgnoreCase(repeticionNuevoNombreAdministrador)) {
+                                            nombreAdmin = nuevoNombreAdministrador;
+                                            IO.println("Nombre modificado correctamente.");
+                                            IO.println("Nombre del administrador: " + nombreAdmin);
+                                        } else IO.println("Error al introducir el nombre nuevo");
+                                    } else {
+                                        IO.println("Error al introducir el nombre actual.");
+                                    }
+                                    break;
+                                case 2:
+                                    //Opción para modificar el correo del administrador.
+                                    String correoAdministrador, correoNuevoAdministrador, repCorreoNuevoAdministrador;
+                                    correoAdministrador = IO.readln("Introduce tu correo actual: ");
+
+                                    //Primero comprobamos que el correo que introducimos por pantalla es del admin actual
+                                    if (!correoAdministrador.equalsIgnoreCase(correoAdmin)) {
+                                        IO.println("El correo actual no coincide con el del administrador");
+
+                                    } else {
+                                        correoNuevoAdministrador = IO.readln("Introduce el correo electrónico nuevo: ");
+                                        //Ahora validamos el nuevo correo electrónico.
+
+                                        if (Validaciones.validarCorreo(correoNuevoAdministrador)) {
+                                            //Ahora comprobamos que el nuevo correo no esté registrado en nuestro sistema.
+
+                                            if (Validaciones.esCorreoNoRepetido(correoNuevoAdministrador, usuario1, usuario2, propietario1, propietario2)) {
+                                                //Si no está pedimos al usuario que repita el correo para confirmar.
+                                                repCorreoNuevoAdministrador = IO.readln("Introduce de nuevo el correo: ");
+                                                if (correoNuevoAdministrador.equalsIgnoreCase(repCorreoNuevoAdministrador)) {
+                                                    //Si coincide los dos correos , realizamos la modificación
+                                                    correoAdmin = correoNuevoAdministrador;
+                                                    IO.println("Correo modificado correctamente");
+                                                } else
+                                                    //En caso de que no coincida informamos.
+                                                    IO.println("No se ha podido modificar el correo, los correos nuevos no coinciden");
+                                            } else
+                                                //Si el correo nuevo ya está registrado, informamos.
+                                                IO.println("El correo introducido ya está registrado en nuestro sistemas.");
+
+                                        } else {
+                                            // Si no cumple la validación del correo informamos.
+                                            IO.println("Error al introducir el nuevo correo.");
+                                        }
+                                    }
+                                    break;
+                                case 3:
+                                    //Opción para modificar el teléfono del administrador.
+                                    int telAdministrador, telNuevoAdmin, repTelNuevoAdmin;
+                                    //Pedimos el telefono actual del administrador.
+                                    telAdministrador = Integer.parseInt(IO.readln("Introduce tu telefono actual: "));
+                                    if (telAdministrador != telAdmin) {
+                                        IO.println("El telefono introducido no coincide con el actual");
+                                    } else {
+                                        //Pedimos el nuevo número de telefono.
+                                        telNuevoAdmin = Integer.parseInt(IO.readln("Introduce el nuevo número de teléfono"));
+
+                                        if (Validaciones.validarTelefono(telNuevoAdmin)) {
+                                            //Si pasa la validación del número, comprobamos que él número no esté en nuestro sistema.
+
+                                            if (Validaciones.esNumeroNoRepetido(telNuevoAdmin, usuario1, usuario2, propietario1, propietario2)) {
+                                                //Le pedimos que repita el número de teléfono.
+                                                repTelNuevoAdmin = Integer.parseInt(IO.readln("Introduce de nuevo el número de teléfono"));
+                                                if (telNuevoAdmin == repTelNuevoAdmin) {
+                                                    telAdmin = telNuevoAdmin;
+                                                    IO.println("Número de telefono modificado Correctamente.");
+                                                } else IO.println("Error, los números de telefono no coinciden");
+                                            } else
+                                                IO.println("El número de telefono introducido se encuentra registrado en nuestro sistema.");
+                                        } else {
+                                            IO.println("Error al introducir el número de telefono");
+                                        }
+                                    }
+                                    break;
+                                case 4:
+                                    //Opción para modificar la clave del administrador.
+                                    String claveAdministrador, nuevaClaveAdministrador, repClaveAdministrador;
+
+                                    claveAdministrador = IO.readln("Introduce la clave actual: ");
+
+                                    //Comprobamos que la clave es la misma que la del administrador.
+
+                                    if (claveAdministrador.equals(claveAdmin)) {
+                                        //Le pedimos la clave nueva
+                                        nuevaClaveAdministrador = IO.readln("Introduce la clave nueva: ");
+                                       //Comprobamos que la clave nueva no es la misma que la actual.
+                                        if (claveAdministrador.equals(nuevaClaveAdministrador)) {
+                                            IO.println("La clave actual coincide con la nueva.");
+                                        } else {
+                                            //Validamos esa clave
+                                            if (Validaciones.validarClave(nuevaClaveAdministrador)) {
+                                                //Si pasa la validación le pedimos que la repita
+
+                                                repClaveAdministrador = IO.readln("Introduce de nuevo la clave: ");
+                                                if (nuevaClaveAdministrador.equals(repClaveAdministrador)) {
+                                                    claveAdmin = nuevaClaveAdministrador;
+                                                    IO.println("Clave modificada correctamente.");
+                                                    opcionMenuAdministrador = 7;
+                                                    opModificarPerfil = 5;
+                                                } else IO.println("Las claves no coindicen");
+                                            } else IO.println("Error al introducir la clave.");
+                                        }
+                                    } else IO.println("La clave no coincide con la del administrador.");
+                                    break;
+                                case 5:
+                                    IO.println("Saliendo del menu Administrador.");
+                                    break;
+                                default:
+                                    IO.println("Opción no valida");
+                                    break;
+                            }
+                            if (opModificarPerfil != 5) {
+                                IO.println();
+                                Utils.pulseTeclaParaContinuar();
+                                Utils.limpiaPantalla();
+                            }
+                        } while (opModificarPerfil != 5);
                         break;
                     case 7: //Cerrar sesión (volver al menú principal)
                         IO.println("Sesión cerrada. Volviendo al menú principal.");

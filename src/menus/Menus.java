@@ -128,5 +128,23 @@ public class Menus {
             ╚════════════════════════════════════════════╝
             Seleccione una opción:\s""";
     }
+
+    public static String menuPerfilAdministrador(){
+        return """
+                ╔════════════════════════════════════════════╗
+                ║           MENÚ ADMINISTRADOR               ║
+                ╠════════════════════════════════════════════╣
+                ║                                            ║
+                ║    [1]  Nombre.                            ║
+                ║    [2]  Correo.                            ║
+                ║    [3]  Telefono.                          ║
+                ║    [4]  Clave.                             ║
+                ║────────────────────────────────────────────║
+                ║    [5]  Salir                              ║
+                ╚════════════════════════════════════════════╝
+                Seleccione un Campo que quieras modificar:\\s""\"
+                
+                """;
+    }
 }
 
