@@ -36,6 +36,16 @@ public class Validaciones {
     public static boolean validarTelefono(int telefono) {
         return telefono >= 100000000 && telefono <= 999999999;
     }
+    //Metodo que valida que un número de telefono no esté registrado en el sistema
+    public static boolean esNumeroNoRepetido (int numTel, Usuario usuario1, Usuario usuario2, Propietario propietario1,
+                                              Propietario propietario2){
+
+       if ( usuario1 != null && numTel == usuario1.getTelefono()) return false;
+       if ( usuario2 != null && numTel == usuario2.getTelefono()) return false;
+       if ( propietario1 != null && numTel == propietario1.getTelefono()) return false;
+       if ( propietario2 != null && numTel == propietario2.getTelefono()) return false;
+       return true;
+    }
 
     //Metodo que valida el nombre de una vivienda
     public static boolean validarNombreVivienda(String nombreVivienda) { return nombreVivienda != null && !nombreVivienda.isBlank(); }
