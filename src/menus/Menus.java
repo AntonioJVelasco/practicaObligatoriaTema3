@@ -147,7 +147,7 @@ public class Menus {
                 """;
     }
     //Menu que muestra las opciones para editar una vivienda de un propietario
-    public static String menuMenuEditarViviendas() {
+    public static String menuEditarViviendas() {
         return """
             ╔═══════════════════════════════════════════════╗
             ║            EDITAR MIS VIVIENDAS               ║
@@ -166,7 +166,7 @@ public class Menus {
     }
 
     //Menu que muestra las opciones para editar una vivienda de un propietario
-    public static String menuMenuEditarPerfil() {
+    public static String menuEditarPerfil() {
         return """
             ╔═══════════════════════════════════════════════╗
             ║              EDITAR MI PERFIL                 ║
