@@ -487,24 +487,287 @@ void main() {
                 opcionMenuPropietario = Integer.parseInt(IO.readln(Menus.mostrarMenuPropietario(propietarioLogeado.getNombre())));
                 Utils.limpiaPantalla();
 
+                int op = 0;
+
                 switch (opcionMenuPropietario) {
                     case 1: //Ver mis viviendas en alquiler
-                        IO.println("Opcion 1 no implementada");
+
+                        IO.println(propietarioLogeado.verVivienda());
+
                         break;
                     case 2: //Editar mis viviendas
-                        IO.println("Opcion 2 no implementada");
+
+                        if (propietarioLogeado.getVivienda() == null) {
+                            IO.println("No tienes ninguna vivienda registrada. No puedes editar ningún dato.");
+                        } else {
+
+                            do {
+
+                                Utils.limpiaPantalla();
+                                op = Integer.parseInt(IO.readln(Menus.menuMenuEditarViviendas())) ;
+                                Utils.limpiaPantalla();
+
+                                //Reiniciamos variable que controla cuando un dato se ha cambiado o se ha escrito "salir"
+                                boolean finCambioDato = false;
+                                String respuestaUsuario = "";
+
+                                switch (op) { //Opciones del menú para editar los datos de una vivienda
+                                    case 1: //Cambiar nombre
+
+                                        String nombreViviendaNuevo;
+
+                                        do {
+                                            nombreViviendaNuevo = IO.readln("Introduce el nombre nuevo de la vivienda: ");
+                                            if (nombreViviendaNuevo.equalsIgnoreCase("salir")) finCambioDato = true;
+
+                                            if (!finCambioDato && !propietarioLogeado.cambiarNombreVivienda(nombreViviendaNuevo))
+                                                IO.println("El nombre introducido no es válido. " +
+                                                        "Prueba de nuevo o escribe 'salir' para volver atrás.");
+                                            else if (!finCambioDato && propietarioLogeado.cambiarNombreVivienda(nombreViviendaNuevo)) {
+                                                IO.println("Se ha cambiado el nombre con exito.");
+                                                finCambioDato = true;
+                                            }
+
+                                        } while (!finCambioDato);
+                                        break;
+
+                                    case 2: //Cambiar localidad
+
+                                        String localidadViviendaNuevo;
+
+                                        do {
+                                            localidadViviendaNuevo = IO.readln("Introduce la localidad nueva de la vivienda: ");
+                                            if (localidadViviendaNuevo.equalsIgnoreCase("salir")) finCambioDato = true;
+
+                                            if (!finCambioDato && !propietarioLogeado.cambiarLocalidadVivienda(localidadViviendaNuevo))
+                                                IO.println("La localidad introducida no es válida. " +
+                                                        "Prueba de nuevo o escribe 'salir' para volver atrás.");
+                                            else if (!finCambioDato && propietarioLogeado.cambiarLocalidadVivienda(localidadViviendaNuevo)) {
+                                                IO.println("Se ha cambiado la localidad con exito.");
+                                                finCambioDato = true;
+                                            }
+
+                                        } while (!finCambioDato);
+                                        break;
+
+                                    case 3: //Cambiar direccion
+
+                                        String direccionViviendaNuevo;
+
+                                        do {
+                                            direccionViviendaNuevo = IO.readln("Introduce la dirección nueva de la vivienda: ");
+                                            if (direccionViviendaNuevo.equalsIgnoreCase("salir")) finCambioDato = true;
+
+                                            if (!finCambioDato && !propietarioLogeado.cambiarDireccionVivienda(direccionViviendaNuevo))
+                                                IO.println("La dirección introducida no es válida. " +
+                                                        "Prueba de nuevo o escribe 'salir' para volver atrás.");
+                                            else if (!finCambioDato && propietarioLogeado.cambiarDireccionVivienda(direccionViviendaNuevo)) {
+                                                IO.println("Se ha cambiado la dirección con exito.");
+                                                finCambioDato = true;
+                                            }
+
+                                        } while (!finCambioDato);
+
+                                        break;
+                                    case 4: //Cambiar numero max de huespedes
+
+                                        int maxHuespedesNuevo = 0;
+
+                                        do {
+                                            //Lo recojo primero en una variable respuestaUsuario ya que no puedo guardar
+                                            //En un int el que el usuario escriba "salir"
+                                            respuestaUsuario = IO.readln("Introduce el maximo de huespedes nuevo de la vivienda: ");
+
+                                            if (respuestaUsuario.equalsIgnoreCase("salir")) finCambioDato = true;
+                                            else maxHuespedesNuevo = Integer.parseInt(respuestaUsuario);
+
+                                            if (!finCambioDato && !propietarioLogeado.cambiarMaxHuespedesVivienda(maxHuespedesNuevo))
+                                                IO.println("El máximo de huespedes introducido no es válido. " +
+                                                        "Prueba de nuevo o escribe 'salir' para volver atrás.");
+                                            else if (!finCambioDato && propietarioLogeado.cambiarMaxHuespedesVivienda(maxHuespedesNuevo)) {
+                                                IO.println("Se ha cambiado el máximo de huespedes con exito.");
+                                                finCambioDato = true;
+                                            }
+
+                                        } while (!finCambioDato);
+
+                                        break;
+                                    case 5: //Cambiar precio por noche
+
+                                        double precioNocheNuevo = 0;
+
+                                        do {
+                                            //Lo recojo primero en una variable respuestaUsuario ya que no puedo guardar
+                                            //En un double el que el usuario escriba "salir"
+                                            respuestaUsuario = IO.readln("Introduce el precio por noche nuevo de la vivienda: ");
+
+                                            if (respuestaUsuario.equalsIgnoreCase("salir")) finCambioDato = true;
+                                            else precioNocheNuevo = Double.parseDouble(respuestaUsuario);
+
+                                            if (!finCambioDato && !propietarioLogeado.cambiarPrecioNocheVivienda(precioNocheNuevo))
+                                                IO.println("El precio por noche introducido no es válido. " +
+                                                        "Prueba de nuevo o escribe 'salir' para volver atrás.");
+                                            else if (!finCambioDato && propietarioLogeado.cambiarPrecioNocheVivienda(precioNocheNuevo)) {
+                                                IO.println("Se ha cambiado el precio por noche con exito.");
+                                                finCambioDato = true;
+                                            }
+
+                                        } while (!finCambioDato);
+                                        break;
+                                    case 6: //Salir
+                                        break;
+                                    default: //Opción no válida
+                                        IO.println("La opción introducida no es correcta.");
+                                        break;
+
+                                }
+
+                                IO.println();
+                                if (op != 6) Utils.pulseTeclaParaContinuar();
+
+                            } while (op != 6);
+                        }
                         break;
                     case 3: //Ver las reservas de mis viviendas
-                        IO.println("Opcion 3 no implementada");
+                        IO.println(propietarioLogeado.verReservas());
+
                         break;
                     case 4: //Establecer un periodo de no disponibilidad
                         IO.println("Opcion 4 no implementada");
                         break;
                     case 5: //Ver mi perfil
-                        IO.println("Opcion 5 no implementada");
+
+                        IO.println(propietarioLogeado.pinta());
+
                         break;
                     case 6: //Modificar mi perfil
-                        IO.println("Opcion 6 no implementada");
+
+                        do {
+
+                            Utils.limpiaPantalla();
+                            op = Integer.parseInt(IO.readln(Menus.menuMenuEditarViviendas())) ;
+                            Utils.limpiaPantalla();
+
+                            //Reiniciamos variable que controla cuando un dato se ha cambiado o se ha escrito "salir"
+                            boolean finCambioDato = false;
+                            String respuestaUsuario = "";
+
+                            switch (op) { //Opciones del menú para editar los datos de una vivienda
+                                case 1: //Cambiar nombre
+
+                                    String nombreViviendaNuevo;
+
+                                    do {
+                                        nombreViviendaNuevo = IO.readln("Introduce el nombre nuevo de la vivienda: ");
+                                        if (nombreViviendaNuevo.equalsIgnoreCase("salir")) finCambioDato = true;
+
+                                        if (!finCambioDato && !propietarioLogeado.cambiarNombreVivienda(nombreViviendaNuevo))
+                                            IO.println("El nombre introducido no es válido. " +
+                                                    "Prueba de nuevo o escribe 'salir' para volver atrás.");
+                                        else if (!finCambioDato && propietarioLogeado.cambiarNombreVivienda(nombreViviendaNuevo)) {
+                                            IO.println("Se ha cambiado el nombre con exito.");
+                                            finCambioDato = true;
+                                        }
+
+                                    } while (!finCambioDato);
+                                    break;
+
+                                case 2: //Cambiar localidad
+
+                                    String localidadViviendaNuevo;
+
+                                    do {
+                                        localidadViviendaNuevo = IO.readln("Introduce la localidad nueva de la vivienda: ");
+                                        if (localidadViviendaNuevo.equalsIgnoreCase("salir")) finCambioDato = true;
+
+                                        if (!finCambioDato && !propietarioLogeado.cambiarLocalidadVivienda(localidadViviendaNuevo))
+                                            IO.println("La localidad introducida no es válida. " +
+                                                    "Prueba de nuevo o escribe 'salir' para volver atrás.");
+                                        else if (!finCambioDato && propietarioLogeado.cambiarLocalidadVivienda(localidadViviendaNuevo)) {
+                                            IO.println("Se ha cambiado la localidad con exito.");
+                                            finCambioDato = true;
+                                        }
+
+                                    } while (!finCambioDato);
+                                    break;
+
+                                case 3: //Cambiar direccion
+
+                                    String direccionViviendaNuevo;
+
+                                    do {
+                                        direccionViviendaNuevo = IO.readln("Introduce la dirección nueva de la vivienda: ");
+                                        if (direccionViviendaNuevo.equalsIgnoreCase("salir")) finCambioDato = true;
+
+                                        if (!finCambioDato && !propietarioLogeado.cambiarDireccionVivienda(direccionViviendaNuevo))
+                                            IO.println("La dirección introducida no es válida. " +
+                                                    "Prueba de nuevo o escribe 'salir' para volver atrás.");
+                                        else if (!finCambioDato && propietarioLogeado.cambiarDireccionVivienda(direccionViviendaNuevo)) {
+                                            IO.println("Se ha cambiado la dirección con exito.");
+                                            finCambioDato = true;
+                                        }
+
+                                    } while (!finCambioDato);
+
+                                    break;
+                                case 4: //Cambiar numero max de huespedes
+
+                                    int maxHuespedesNuevo = 0;
+
+                                    do {
+                                        //Lo recojo primero en una variable respuestaUsuario ya que no puedo guardar
+                                        //En un int el que el usuario escriba "salir"
+                                        respuestaUsuario = IO.readln("Introduce el maximo de huespedes nuevo de la vivienda: ");
+
+                                        if (respuestaUsuario.equalsIgnoreCase("salir")) finCambioDato = true;
+                                        else maxHuespedesNuevo = Integer.parseInt(respuestaUsuario);
+
+                                        if (!finCambioDato && !propietarioLogeado.cambiarMaxHuespedesVivienda(maxHuespedesNuevo))
+                                            IO.println("El máximo de huespedes introducido no es válido. " +
+                                                    "Prueba de nuevo o escribe 'salir' para volver atrás.");
+                                        else if (!finCambioDato && propietarioLogeado.cambiarMaxHuespedesVivienda(maxHuespedesNuevo)) {
+                                            IO.println("Se ha cambiado el máximo de huespedes con exito.");
+                                            finCambioDato = true;
+                                        }
+
+                                    } while (!finCambioDato);
+
+                                    break;
+                                case 5: //Cambiar precio por noche
+
+                                    double precioNocheNuevo = 0;
+
+                                    do {
+                                        //Lo recojo primero en una variable respuestaUsuario ya que no puedo guardar
+                                        //En un double el que el usuario escriba "salir"
+                                        respuestaUsuario = IO.readln("Introduce el precio por noche nuevo de la vivienda: ");
+
+                                        if (respuestaUsuario.equalsIgnoreCase("salir")) finCambioDato = true;
+                                        else precioNocheNuevo = Double.parseDouble(respuestaUsuario);
+
+                                        if (!finCambioDato && !propietarioLogeado.cambiarPrecioNocheVivienda(precioNocheNuevo))
+                                            IO.println("El precio por noche introducido no es válido. " +
+                                                    "Prueba de nuevo o escribe 'salir' para volver atrás.");
+                                        else if (!finCambioDato && propietarioLogeado.cambiarPrecioNocheVivienda(precioNocheNuevo)) {
+                                            IO.println("Se ha cambiado el precio por noche con exito.");
+                                            finCambioDato = true;
+                                        }
+
+                                    } while (!finCambioDato);
+                                    break;
+                                case 6: //Salir
+                                    break;
+                                default: //Opción no válida
+                                    IO.println("La opción introducida no es correcta.");
+                                    break;
+
+                            }
+
+                            IO.println();
+                            if (op != 6) Utils.pulseTeclaParaContinuar();
+
+                        } while (op != 6);
+
                         break;
                     case 7: //Cerrar sesión (volver al menú principal)
                         IO.println("Sesión cerrada. Volviendo al menú principal.");

@@ -113,7 +113,7 @@ public class Menus {
             ╚════════════════════════════════════════════╝
             Seleccione una opción:\s""";
     }
-    //Menu que muestrar los usuarios/propietarios registrados.
+    //Menu que muestra los usuarios/propietarios registrados.
     public static String mostrarUsuariosRegistrados () {
         return """
             ╔════════════════════════════════════════════╗
@@ -126,6 +126,43 @@ public class Menus {
             ║────────────────────────────────────────────║
             ║    [3]  Salir                              ║
             ╚════════════════════════════════════════════╝
+            Seleccione una opción:\s""";
+    }
+
+    //Menu que muestra las opciones para editar una vivienda de un propietario
+    public static String menuMenuEditarViviendas() {
+        return """
+            ╔═══════════════════════════════════════════════╗
+            ║            EDITAR MIS VIVIENDAS               ║
+            ╠═══════════════════════════════════════════════╣
+            ║                                               ║
+            ║    [1]  Cambiar nombre                        ║
+            ║    [2]  Cambiar localidad                     ║
+            ║    [3]  Cambiar dirección                     ║
+            ║    [4]  Cambiar número máx de huespedes       ║
+            ║    [5]  Cambiar precio por noche              ║
+            ║                                               ║
+            ║───────────────────────────────────────────────║
+            ║    [6]  Salir                                 ║
+            ╚═══════════════════════════════════════════════╝
+            Seleccione una opción:\s""";
+    }
+
+    //Menu que muestra las opciones para editar una vivienda de un propietario
+    public static String menuMenuEditarPerfil() {
+        return """
+            ╔═══════════════════════════════════════════════╗
+            ║              EDITAR MI PERFIL                 ║
+            ╠═══════════════════════════════════════════════╣
+            ║                                               ║
+            ║    [1]  Cambiar nombre                        ║
+            ║    [2]  Cambiar email                         ║
+            ║    [3]  Cambiar clave                         ║
+            ║    [4]  Cambiar teléfono                      ║
+            ║                                               ║
+            ║───────────────────────────────────────────────║
+            ║    [5]  Salir                                 ║
+            ╚═══════════════════════════════════════════════╝
             Seleccione una opción:\s""";
     }
 }
