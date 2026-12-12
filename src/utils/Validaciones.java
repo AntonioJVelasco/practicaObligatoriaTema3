@@ -46,4 +46,23 @@ public class Validaciones {
        if ( propietario2 != null && numTel == propietario2.getTelefono()) return false;
        return true;
     }
+
+    //Metodo que valida el nombre de una vivienda
+    public static boolean validarNombreVivienda(String nombreVivienda) { return nombreVivienda != null && !nombreVivienda.isBlank(); }
+
+    //Metodo que valida la localidad de una vivienda
+    public static boolean validarLocalidadVivienda(String localidadVivienda) { return localidadVivienda != null && !localidadVivienda.isBlank(); }
+
+    //Metodo que valida la direccion de una vivienda
+    public static boolean validarDireccionVivienda(String direccionVivienda) { return direccionVivienda != null && !direccionVivienda.isBlank(); }
+
+    //Metodo que valida el número máximo de huespedes de una vivienda
+    public static boolean validarMaxHuespedes(int maxHuespedesVivienda) { return maxHuespedesVivienda > 0; }
+
+    //Metodo que valida el precio por noche de una vivienda
+    public static boolean validarPrecioNoche(double precioNocheVivienda) { return precioNocheVivienda > 0; }
+
+
+
+
 }
