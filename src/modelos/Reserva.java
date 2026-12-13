@@ -1,6 +1,7 @@
 package modelos;
 
 import java.time.LocalDate;
+import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 
 public class Reserva {
@@ -122,6 +123,11 @@ public class Reserva {
     //Otros metodos
 
     //Metodo que pinta una reserva
+
+    //Metodo que comprueba si 2 reservas se solapan
+    protected boolean seSolapanReservas(Reserva reservaConsulta) {
+        return !fechaEntrada.isAfter(reservaConsulta.getFechaSalida()) && !fechaSalida.isBefore(reservaConsulta.getFechaEntrada());
+    }
 
     public String pinta() {
         DateTimeFormatter formatoFecha = DateTimeFormatter.ofPattern("dd/MM/yyyy");
