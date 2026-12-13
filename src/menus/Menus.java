@@ -63,13 +63,14 @@ public class Menus {
                 ║                                                      ║
                 ║   [1]  Ver mis viviendas en alquiler                 ║
                 ║   [2]  Editar mis viviendas                          ║
-                ║   [3]  Ver las reservas de mis viviendas             ║
-                ║   [4]  Establecer un periodo de no disponibilidad    ║
-                ║   [5]  Ver mi perfil                                 ║
-                ║   [6]  Modificar mi perfil                           ║
+                ║   [3]  Registrar una vivienda                        ║
+                ║   [4]  Ver las reservas de mis viviendas             ║
+                ║   [5]  Establecer un periodo de no disponibilidad    ║
+                ║   [6]  Ver mi perfil                                 ║
+                ║   [7]  Modificar mi perfil                           ║
                 ║                                                      ║
                 ╟──────────────────────────────────────────────────────╢
-                ║   [7]  Cerrar sesión                                 ║
+                ║   [8]  Cerrar sesión                                 ║
                 ╚══════════════════════════════════════════════════════╝
                 Seleccione una opción:\s""".formatted(nombrePropietario);
     }
