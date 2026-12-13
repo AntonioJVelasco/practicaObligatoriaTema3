@@ -165,6 +165,14 @@ public class Usuario {
         return pintaReservas;
     }
 
+    //Metodo para encontrar una reserva pasando una id. Devuelve null si no encuentra ninguna
+    public Reserva encontrarReservaPorId(int idReserva) {
+        if (reserva1 != null && reserva1.getIdentificador() == idReserva) return reserva1;
+        if (reserva2 != null && reserva2.getIdentificador() == idReserva) return reserva2;
+        return null;
+    }
+
+
     //Metodo que pinta un usuario
     public String pinta() {
         String titulo = "USUARIO #" + identificador;

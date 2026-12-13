@@ -167,6 +167,19 @@ public class Vivienda {
         //Aún así no está de más dejarlo puesto por si algun dia se llama a este metodo desde otro sitio.
     }
 
+    //Metodo que permite cancelar una reserva de una vivienda
+    public boolean cancelarReserva(Reserva reserva) {
+        if (reserva1 == reserva) {
+            reserva1 = null;
+            return true;
+        }
+        if (reserva2 == reserva) {
+            reserva2 = null;
+            return true;
+        }
+        return false;
+    }
+
     //Metodo que consulta si hay al menos un hueco de reserva en la vivienda
     protected boolean hayHuecoReserva() {
         if (reserva1 != null && reserva2 != null) return false;
