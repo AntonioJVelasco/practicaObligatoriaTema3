@@ -19,6 +19,7 @@ public class Reserva {
     private LocalDate fechaSalida;
     private int numeroHuespedes;
     private double precio;
+    private boolean esPeriodoNoDisponibilidad;
 
     // TODO quizas sea necesario crear una variable booleana esPeriodoNoDisponibilidad para cuando lo asigna un propietario
     // TODO de esta manera podriamos controlar a la hora de pintar las reservas, si este tipo de resevas queremos pintarlas o no
@@ -37,6 +38,22 @@ public class Reserva {
         fechaSalida = fechaEntrada.plusDays(noches);
         this.numeroHuespedes = numeroHuespedes;
         precio = vivienda.getPrecioNoche() * noches;
+        esPeriodoNoDisponibilidad = false;
+    }
+
+    //Constructor para cuando es un periodo de no disponiblidad
+    public Reserva(int noches, LocalDate fechaEntrada,Vivienda vivienda) {
+        reservasCreadas++; //Actualizamos el contador de reservas creadas
+        identificador = reservasCreadas; //Asignamos como ID el numero de reservas creadas
+        usuario = null;
+        this.vivienda = vivienda;
+        this.noches = noches;
+        fechaReserva = LocalDate.now(); //Aisgnamos la fecha de reserva al dia actual en el que se crea la reserva.
+        this.fechaEntrada = fechaEntrada;
+        fechaSalida = fechaEntrada.plusDays(noches);
+        numeroHuespedes = 0;
+        precio = 0;
+        esPeriodoNoDisponibilidad = true;
     }
 
     //Getters y Setters
@@ -125,8 +142,8 @@ public class Reserva {
     //Metodo que pinta una reserva
 
     //Metodo que comprueba si 2 reservas se solapan
-    protected boolean seSolapanReservas(Reserva reservaConsulta) {
-        return !fechaEntrada.isAfter(reservaConsulta.getFechaSalida()) && !fechaSalida.isBefore(reservaConsulta.getFechaEntrada());
+    protected boolean seSolapanReservas(LocalDate fechaEntradaConsulta,int noches) {
+        return !fechaEntrada.isAfter(fechaEntradaConsulta.plusDays(noches)) && !fechaSalida.isBefore(fechaEntradaConsulta);
     }
 
     public String pinta() {
