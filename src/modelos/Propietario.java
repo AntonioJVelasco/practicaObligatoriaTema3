@@ -1,5 +1,7 @@
 package modelos;
 
+import java.time.LocalDate;
+
 public class Propietario {
 
     //Atributos de clase
@@ -124,6 +126,38 @@ public class Propietario {
         if (vivienda != null) return false;
         vivienda = new Vivienda(nombre,localidad,direccion,numeroMaxHuespedes,precioNoche);
         return true;
+    }
+
+    //Metodo que establece un periodo de no disponibilidad en una vivienda
+    //Devuelve un int que tomará los siguientes valores:
+    // 0 -> Se ha creado la reserva     1 -> No hay vivienda registrada     2 -> No hay reservas disponibles    3 -> Otros fallos
+    public int establecerPeriodoNoDisponibilidad (LocalDate fechaEntrada,int noches) {
+        //Comprobamos que haya una vivienda creada
+        if (vivienda == null) return 1;
+        //Comprobamos que haya reservas disponibles
+        if (vivienda.getReserva1() != null && (vivienda.getReserva2() != null)) return 2;
+        //Comprobamos si el periodo se solapa con alguna reserva existente
+        if (vivienda.getReserva1() != null && vivienda.getReserva1().seSolapanReservas(fechaEntrada,noches)) return 3;
+        if (vivienda.getReserva2() != null && vivienda.getReserva2().seSolapanReservas(fechaEntrada,noches)) return 3;
+        //Creamos la reserva en el hueco de reserva correspondiente
+        if (vivienda.getReserva1() != null) {
+            vivienda.setReserva2(crearReservaNoDisponibilidad(fechaEntrada,noches));
+            return 0;
+        }
+        if (vivienda.getReserva2() != null) {
+            vivienda.setReserva1(crearReservaNoDisponibilidad(fechaEntrada,noches));
+            return 0;
+        }
+        if (vivienda.getReserva1() == null && vivienda.getReserva2() == null) {
+            vivienda.setReserva1(crearReservaNoDisponibilidad(fechaEntrada,noches));
+            return 0;
+        }
+        return 3;
+    }
+
+    //Metodo que crea una reserva para un periodo de no disponibilidad
+    private Reserva crearReservaNoDisponibilidad (LocalDate fechaEntrada, int noches) {
+        return new Reserva(noches,fechaEntrada,vivienda);
     }
 
     //Metodo que cambia el nombre de la vivienda del propietario

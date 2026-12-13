@@ -18,6 +18,7 @@ void main() {
     String nombreAdmin = "root", claveAdmin = "root", correoAdmin = "root@gmail.com";//Datos para acceder como admin
     String respuestaUsuario;
     int telAdmin = 600323456;
+    int anioFecha, mesFecha, diaFecha, nochesFecha; //Variables para pedir al usuario que introduzca una fecha y una cantidad de noches
     int tipoDeLogin; //Variable que controla el tipo de usuario logeado. -1 login incorrecto. 0 ADMIN. 1 USUARIO. 2 PROPIETARIO
     int tipoDeRegistro; //Variable que recoge si se va a registrar un usuario o un propietario (o salir)
     boolean esRegistroPosible; //Variable que controla si hay usuarios o propietarios libres para poder hacer un registro.
@@ -30,8 +31,8 @@ void main() {
     //TODO HAY QUE CREAR LA OPCION DE SIMULAR DATOS. DE MOMENTO PONGO AQUI UN USUARIO Y UN PROPIETARIO
     usuario1 = new Usuario("Antonio Velasco", "antonio@gmail.com", "1234", 666555444);
     propietario1 = new Propietario("Carlos Barroso", "carlos@gmail.com", "1234", 666777888);
-    //propietario1.crearVivienda("Casa", "Martos", "Calle sin nombre", 5, 40);
-    //usuario1.crearReserva(4, LocalDate.now(), 4, propietario1.getVivienda());
+    propietario1.crearVivienda("Casa", "Martos", "Calle sin nombre", 5, 40);
+    usuario1.crearReserva(4, LocalDate.now(), 4, propietario1.getVivienda());
 
     //Bucle principal que encierra el programa completo.
     do {
@@ -1035,7 +1036,54 @@ void main() {
                         break;
                     case 5: //Establecer un periodo de no disponibilidad
 
-                        IO.println("Opcion 4 no implementada");
+                        LocalDate fechaNoDisponibilidad;
+                        int resultadoNoDisponibilidad;
+                        //int que tomará los siguientes valores:
+                        // 0 -> Se ha creado la reserva     1 -> No hay vivienda registrada     2 -> No hay reservas disponibles    3 -> Otros fallos
+
+                        //Primero comprobamos que haya una vivienda registrada
+                        if (propietarioLogeado.getVivienda() == null) {
+                            IO.println("No tienes ninguna vivienda registrada actualmente.");
+                            IO.println("No puedes establecer un periodo de no disponiblidad hasta que registres una vivienda.");
+                            break;
+                        }
+
+                        //Despues comprobamos que haya huecos disponibles de reservas, antes de pedir los datos
+                        if (propietarioLogeado.getVivienda().getReserva1() != null && propietarioLogeado.getVivienda().getReserva2() != null) {
+                            IO.println("El límite de reservas de tu vivienda se ha alcanzado.");
+                            IO.println("No puedes establecer un periodo de no disponiblidad hasta que se libere una reserva.");
+                            break;
+                        }
+
+                        //Ahora le pedimos la fecha de entrada al usuario y las noches de no disponibilidad
+                        IO.println("Introduce los datos necesarios para la fecha de entrada y las noches totales");
+                        anioFecha = Integer.parseInt(IO.readln("Introduce el año: "));
+                        mesFecha = Integer.parseInt(IO.readln("Introduce el mes: "));
+                        diaFecha = Integer.parseInt(IO.readln("Introduce el dia: "));
+                        nochesFecha = Integer.parseInt(IO.readln("Introduce las noches totales: "));
+
+                        //Creamos la fecha a partir de los datos
+                        fechaNoDisponibilidad = LocalDate.of(anioFecha,mesFecha,diaFecha);
+
+                        //Llamamos al metodo para establecer el periodo de no disponibilidad y guardamos el resultado.
+                        resultadoNoDisponibilidad = propietarioLogeado.establecerPeriodoNoDisponibilidad(fechaNoDisponibilidad,nochesFecha);
+                        //En funcion del resultado, le damos la información al usuario de lo que ha ocurrido.
+
+                        //Se ha creado la reserva correctamente
+                        if (resultadoNoDisponibilidad == 0) {
+                            IO.println("Se ha creado correctamente el periodo de no disponibilidad");
+                            IO.println("Puede consultarlo en 'ver mis reservas'");
+                        }
+
+                        //No hay vivienda registrada. Nunca deberia cumplirse esta condición
+                        if (resultadoNoDisponibilidad == 1) IO.println("No tienes ninguna vivienda registrada. Ha ocurrido un error inesperado");
+
+                        //No hay reservas disponibles. Nunca deberia cumplirse esta condición
+                        if (resultadoNoDisponibilidad == 2) IO.println("No hay reservas disponibles. Ha ocurrido un error inesperado");
+
+                        //Otros fallos. Nunca deberia cumplirse esta condición
+                        if (resultadoNoDisponibilidad == 3) IO.println("No se ha creado la reserva. Ha ocurrido un error inesperado");
+
 
                         break;
                     case 6: //Ver mi perfil
