@@ -223,7 +223,26 @@ public class Propietario {
             └────────────────────┴───────────────────────────────────────────┘
             """.formatted(titulo, nombre, email, telefono, infoVivienda);
     }
+    public String pintaSimulacion(){
+        String titulo = "PROPIETARIO #" + identificador;
+        String infoVivienda = (vivienda == null)
+                ? "Sin vivienda asignada"
+                : vivienda.getNombre() + " - " + vivienda.getLocalidad()
+                  + " (ID: " + vivienda.getIdentificador() + ")";
 
+        return """
+            ┌────────────────────────────────────────────────────────────────┐
+            │ %-62s │
+            ├────────────────────┬───────────────────────────────────────────┤
+            │ Nombre             │ %-41s │
+            │ Email              │ %-41s │
+            │ Teléfono           │ %-41d │
+            │ Clave              │ %-41s │
+            ├────────────────────┼───────────────────────────────────────────┤
+            │ Vivienda asignada  │ %-41s │
+            └────────────────────┴───────────────────────────────────────────┘
+            """.formatted(titulo, nombre, email, telefono,clave, infoVivienda);
+    }
     //Metodo toString
     @Override
 

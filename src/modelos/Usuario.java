@@ -187,6 +187,20 @@ public class Usuario {
             └────────────────────┴───────────────────────────────────────────┘
             """.formatted(titulo, nombre, email, telefono);
     }
+    public String pintaSimulacion(){
+        String titulo = "USUARIO #" + identificador;
+
+        return """
+            ┌────────────────────────────────────────────────────────────────┐
+            │ %-62s │
+            ├────────────────────┬───────────────────────────────────────────┤
+            │ Nombre             │ %-41s │
+            │ Email              │ %-41s │
+            │ Teléfono           │ %-41d │
+            │ Clave              │ %-41s │
+            └────────────────────┴───────────────────────────────────────────┘
+            """.formatted(titulo, nombre, email, telefono,clave);
+    }
 
     //Metodo toString
     @Override
