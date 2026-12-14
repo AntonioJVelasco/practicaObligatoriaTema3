@@ -142,8 +142,8 @@ public class Reserva {
     //Metodo que pinta una reserva
 
     //Metodo que comprueba si 2 reservas se solapan
-    protected boolean seSolapanReservas(LocalDate fechaEntradaConsulta,int noches) {
-        return !fechaEntrada.isAfter(fechaEntradaConsulta.plusDays(noches)) && !fechaSalida.isBefore(fechaEntradaConsulta);
+    public boolean seSolapanReservas(LocalDate fechaEntradaConsulta,int noches) {
+        return fechaEntrada.isBefore(fechaEntradaConsulta.plusDays(noches)) && fechaSalida.isAfter(fechaEntradaConsulta);
     }
 
     public String pinta() {
@@ -152,7 +152,9 @@ public class Reserva {
         String titulo = "RESERVA #" + identificador;
         String infoVivienda = vivienda.getNombre() + " (ID: " + vivienda.getIdentificador() + ")";
 
-        return """
+        //Pinta para cuando es una reserva 'normal'
+        if (!esPeriodoNoDisponibilidad)
+            return """
             ┌────────────────────────────────────────────────────────────────┐
             │ %-62s │
             ├────────────────────┬───────────────────────────────────────────┤
@@ -168,6 +170,22 @@ public class Reserva {
             └────────────────────┴───────────────────────────────────────────┘
             """.formatted(titulo, usuario.getNombre(), infoVivienda, noches, fechaEntrada.format(formatoFecha),
                 fechaSalida.format(formatoFecha), numeroHuespedes, String.format("%,.2f €",precio));
+
+        //Pinta para cuando es una reserva con 'periodoNoDisponibilidad'
+        return """
+            ┌────────────────────────────────────────────────────────────────┐
+            │ %-62s │
+            ├────────────────────┬───────────────────────────────────────────┤
+            │ Vivienda           │ %-41s │
+            ├────────────────────┼───────────────────────────────────────────┤
+            │ Noches             │ %-41d │
+            │ Entrada            │ %-41s │
+            │ Salida             │ %-41s │
+            ├────────────────────┴───────────────────────────────────────────┤
+            │ PERIODO DE NO DISPONIBILIDAD                                   │
+            └────────────────────────────────────────────────────────────────┘
+            """.formatted(titulo, infoVivienda, noches, fechaEntrada.format(formatoFecha),
+                fechaSalida.format(formatoFecha));
     }
 
     //Metodo toString
