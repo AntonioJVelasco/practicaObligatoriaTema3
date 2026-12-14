@@ -1,5 +1,7 @@
 package menus;
 
+import modelos.Usuario;
+
 public class Menus {
 
     //Menu principal

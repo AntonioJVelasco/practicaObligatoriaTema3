@@ -13,10 +13,10 @@ void main() {
     int opcionMenuAdministrador; //Variable que registra la opcion escogida en el menu de administrador
     int opcionMenuUsuario; //Variable que registra la opcion escogida en el menu de usuario
     int opcionMenuPropietario; //Variable que registra la opcion escogida en el menu de propietario
-    String emailUsuario = "", nombreUsuario, claveUsuario; //Variables para pedir por teclado los datos al usuario
-    int telefonoUsuario; //Variables para pedir por teclado los datos al usuario
+    String emailUsuario = "", nombreUsuario = "", claveUsuario = "" ; //Variables para pedir por teclado los datos al usuario
+    int telefonoUsuario = 0; //Variables para pedir por teclado los datos al usuario
     String nombreAdmin = "root", claveAdmin = "root", correoAdmin = "root@gmail.com";//Datos para acceder como admin
-    String respuestaUsuario;
+    String respuestaUsuario = "", respuestaUsuarioSimulacion = "";
     int telAdmin = 600323456;
     int anioFecha, mesFecha, diaFecha, nochesFecha; //Variables para pedir al usuario que introduzca una fecha y una cantidad de noches
     int tipoDeLogin; //Variable que controla el tipo de usuario logeado. -1 login incorrecto. 0 ADMIN. 1 USUARIO. 2 PROPIETARIO
@@ -27,12 +27,37 @@ void main() {
     //Objetos de la clase Propietario y Usuario
     Propietario propietario1 = null, propietario2 = null, propietarioLogeado;
     Usuario usuario1 = null, usuario2 = null, usuarioLogeado;
+    //Preguntamos al usuario si quiere utilizar  los datos con datos de prueba.
+
+    respuestaUsuarioSimulacion = IO.readln("Quieres usar datos de prueba? (S/N) ");
+
+    if(respuestaUsuarioSimulacion.equalsIgnoreCase("si") || respuestaUsuario.equalsIgnoreCase("s")){
+        IO.println("Creando los datos de prueba...");
+        usuario1 = new Usuario("Antonio Velasco", "antonio@gmail.com", "1234", 666555444);
+        propietario1 = new Propietario("Carlos Barroso", "carlos@gmail.com", "1234", 666777888);
+        propietario1.crearVivienda("Casa", "Martos", "Calle sin nombre", 5, 40);
+        usuario1.crearReserva(4, LocalDate.now(), 4, propietario1.getVivienda());
+        IO.println("Datos de prueba: ");
+        IO.println(usuario1.pintaSimulacion());
+        IO.println(propietario1.pintaSimulacion());
+        IO.println(propietario1.verVivienda());
+        IO.println(propietario1.verReservas());
+        IO.println("""
+            ╔════════════════════════════════════════════╗
+            ║          INFORMACION ADMINISTRADOR         ║   
+            ╠════════════════════════════════════════════╣
+            ║                                            ║
+            ║    Nombre: %s.                           ║
+            ║    Correo: %s.                 ║
+            ║    Clave: %s.                            ║
+            ╚════════════════════════════════════════════╝
+                """.formatted(nombreAdmin,correoAdmin,claveAdmin));
+
+    }
+        Utils.pulseTeclaParaContinuar();
 
     //TODO HAY QUE CREAR LA OPCION DE SIMULAR DATOS. DE MOMENTO PONGO AQUI UN USUARIO Y UN PROPIETARIO
-    usuario1 = new Usuario("Antonio Velasco", "antonio@gmail.com", "1234", 666555444);
-    propietario1 = new Propietario("Carlos Barroso", "carlos@gmail.com", "1234", 666777888);
-    propietario1.crearVivienda("Casa", "Martos", "Calle sin nombre", 5, 40);
-    usuario1.crearReserva(4, LocalDate.now(), 4, propietario1.getVivienda());
+
 
     //Bucle principal que encierra el programa completo.
     do {
@@ -143,48 +168,97 @@ void main() {
                     IO.println();
 
                     //Pedimos un correo y lo validamos
+                    boolean emailValido = false;
                     do {
+                        IO.println("Para salir del proceso de registro escribe Salir.");
                         emailUsuario = IO.readln("Introduce tu email: ");
-                        if (!Validaciones.validarCorreo(emailUsuario))
-                            IO.println("El email introducido no es un email de registro válido. Pruebe con otro distinto.");
-                    } while (!Validaciones.validarCorreo(emailUsuario));
-
-                    //Pasamos los usuarios y propietarios al metodo estatico para que pueda comparar con los correos de los mismos.
-                    if (!Validaciones.esCorreoNoRepetido(emailUsuario, usuario1, usuario2, propietario1, propietario2)) {
-                        IO.println();
-                        IO.println("El correo indicado ya está registrado en el sistema.");
-                        IO.println("Revisa si el correo es correcto o ya se había registrado anteriormente.");
-                        //Ponemos la bandera a false para que no le pida el resto de datos en el registro y vuelva al menú.
-                        esRegistroPosible = false;
-                    }
+                        if (emailUsuario.equalsIgnoreCase("Salir")) {
+                            IO.println("Abandonando el proceso de registro");
+                            esRegistroPosible = false;
+                            emailValido = true;
+                        } else if (!Validaciones.validarCorreo(emailUsuario)) {
+                            IO.println("El email introducido no es un email de registro válido. Pruebe con otro distino");
+                        } //Pasamos los usuarios y propietrios al metodo estático para que pueda comparar con los correso de los mismos
+                        else if (!Validaciones.esCorreoNoRepetido(emailUsuario, usuario1, usuario2, propietario1, propietario2)) {
+                            IO.println();
+                            IO.println("El correo indicado ya está registrado en el sistema");
+                            IO.println("Revisa si el correo  es correcto o ya se había registrado anteriormente");
+                        } else {
+                            emailValido = true;
+                        }
+                    } while (!emailValido);
                 }
 
                 //Vuelvo a repetir la misma condición para que a partir de aqui, solo entre si se cumplen los requisitos
                 //Anteriores y además el correo no es un correo ya existente en el programa
                 if (esRegistroPosible) {
-
+                    boolean nombreListo = false;
                     //Pedimos un nombre y lo validamos
                     do {
-                        nombreUsuario = IO.readln("Introduce tu nombre: ");
-                        if (!Validaciones.validarNombre(nombreUsuario))
-                            IO.println("El nombre introducido no es válido. Pruebe con otro distinto.");
-                    } while (!Validaciones.validarNombre(nombreUsuario));
+                        IO.println("Para salir del proceso de registro escribe salir.");
+                        nombreUsuario = IO.readln("Introduce un nombre: ");
 
-                    //Pedimos una clave y la validamos
+                        if (nombreUsuario.equalsIgnoreCase("Salir")) {
+                            nombreListo = true;
+                            esRegistroPosible = false;
+                        } else if (!Validaciones.validarNombre(nombreUsuario)) {
+                            IO.println("El nombre introducido no es valido. Pruebe con otro");
+                        } else {
+                            nombreListo = true;
+                        }
+
+                    } while (!nombreListo);
+                }
+                //Pedimos una clave y la validamos
+                if (esRegistroPosible) {
+                    boolean claveLista = false;
+                    String comprobacionClave = "";
                     do {
+                        IO.println("Para salir del proceso escribe salir.");
                         claveUsuario = IO.readln("Introduce tu clave: ");
-                        if (!Validaciones.validarClave(claveUsuario))
-                            IO.println("La clave introducida no es válida. Pruebe con otra distinta.");
-                    } while (!Validaciones.validarClave(claveUsuario));
-
-                    //Pedimos un telefono y lo validamos
+                        if (claveUsuario.equalsIgnoreCase("Salir")) {
+                            IO.println("Abandonando el proceso");
+                            esRegistroPosible = false;
+                            claveLista = true;
+                        } else if (Validaciones.validarClave(claveUsuario)) {
+                            IO.println("La clave introducida no es valida. Prueba con otra distina");
+                        } else {
+                            comprobacionClave = IO.readln("Introduce de nuevo la clave: ");
+                            if (comprobacionClave.equalsIgnoreCase("Salir")) {
+                                IO.println("Abandonado el proceso de registro");
+                                esRegistroPosible = false;
+                                claveLista = true;
+                            } else if (!claveUsuario.equals(comprobacionClave)) {
+                                IO.println("Las claves no coinciden. Vuelve a intentarlo");
+                            } else {
+                                claveLista = true;
+                            }
+                        }
+                    } while (!claveLista);
+                }
+                //Pedimos el teléfono y lo validamos.
+                if (esRegistroPosible) {
+                    boolean telefonoListo = false;
                     do {
-                        telefonoUsuario = Integer.parseInt(IO.readln("Introduce tu teléfono: "));
-                        if (!Validaciones.validarTelefono(telefonoUsuario))
-                            IO.println("El teléfono introducido no es válido. Pruebe con otro distinto.");
-                    } while (!Validaciones.validarTelefono(telefonoUsuario));
+                        IO.println("Para salir del proceso escribe salir");
+                        String stringTelefono = IO.readln("Introduce tu número de teléfono");
+                        if (stringTelefono.equals("Salir")) {
+                            IO.println("Abandonando el proceso de registro");
+                            telefonoListo = true;
+                            esRegistroPosible = false;
+                        } else {
 
-                    //Ahora procedemos a crear el usuario o el propietario
+                            telefonoUsuario = Integer.parseInt(stringTelefono);
+                            if (!Validaciones.validarTelefono(telefonoUsuario)) {
+                                IO.println("El teléfono introducido no es valido. Pruebe con otro distinto.");
+                            } else {
+                                telefonoListo = true;
+                            }
+                        }
+                    } while (!telefonoListo);
+                }
+                //Ahora procedemos a crear el usuario o el propietario
+                if (esRegistroPosible) {
                     if (tipoDeRegistro == 1) {
                         if (usuario1 == null)
                             usuario1 = new Usuario(nombreUsuario, emailUsuario, claveUsuario, telefonoUsuario);
@@ -197,7 +271,10 @@ void main() {
                         else propietario2 = new Propietario(nombreUsuario, emailUsuario, claveUsuario, telefonoUsuario);
                         IO.println("\nPropietario registrado correctamente");
                     }
+
                 }
+
+
                 break;
             default: //Opción incorrecta
                 IO.println("La opción introducida no es correcta.");
@@ -491,7 +568,7 @@ void main() {
                                     if (claveAdministrador.equals(claveAdmin)) {
                                         //Le pedimos la clave nueva
                                         nuevaClaveAdministrador = IO.readln("Introduce la clave nueva: ");
-                                       //Comprobamos que la clave nueva no es la misma que la actual.
+                                        //Comprobamos que la clave nueva no es la misma que la actual.
                                         if (claveAdministrador.equals(nuevaClaveAdministrador)) {
                                             IO.println("La clave actual coincide con la nueva.");
                                         } else {
@@ -622,11 +699,11 @@ void main() {
                     case 5: //Modificar mi perfil
 
                         int op = 0;
-                        
+
                         do {
 
                             Utils.limpiaPantalla();
-                            op = Integer.parseInt(IO.readln(Menus.menuEditarPerfil())) ;
+                            op = Integer.parseInt(IO.readln(Menus.menuEditarPerfil()));
                             Utils.limpiaPantalla();
 
                             //Reiniciamos variable que controla cuando un dato se ha cambiado o se ha escrito "salir"
@@ -793,7 +870,7 @@ void main() {
                             do {
 
                                 Utils.limpiaPantalla();
-                                op = Integer.parseInt(IO.readln(Menus.menuEditarViviendas())) ;
+                                op = Integer.parseInt(IO.readln(Menus.menuEditarViviendas()));
                                 Utils.limpiaPantalla();
 
                                 //Reiniciamos variable que controla cuando un dato se ha cambiado o se ha escrito "salir"
@@ -1008,25 +1085,24 @@ void main() {
 
                         //Le mostramos los datos para pedirle confirmación al propietario antes de crear la vivienda
                         IO.println("""
-                            ┌────────────────────────────────────────────────────────────────┐
-                            │ SE VA A GENERAR EL SIGUIENTE ALOJAMIENTO                       │
-                            ├────────────────────┬───────────────────────────────────────────┤
-                            │ Vivienda           │ %-41s │
-                            │ Localidad          │ %-41s │
-                            │ Dirección          │ %-41s │
-                            ├────────────────────┼───────────────────────────────────────────┤
-                            │ Capacidad          │ %-41s │
-                            │ Tarifa             │ %-41s │
-                            └────────────────────┴───────────────────────────────────────────┘
-                        """.formatted(nombreVivienda, localidadVivienda, direccionVivienda, maxHuespedesVivienda, precioNocheVivienda));
+                                    ┌────────────────────────────────────────────────────────────────┐
+                                    │ SE VA A GENERAR EL SIGUIENTE ALOJAMIENTO                       │
+                                    ├────────────────────┬───────────────────────────────────────────┤
+                                    │ Vivienda           │ %-41s │
+                                    │ Localidad          │ %-41s │
+                                    │ Dirección          │ %-41s │
+                                    ├────────────────────┼───────────────────────────────────────────┤
+                                    │ Capacidad          │ %-41s │
+                                    │ Tarifa             │ %-41s │
+                                    └────────────────────┴───────────────────────────────────────────┘
+                                """.formatted(nombreVivienda, localidadVivienda, direccionVivienda, maxHuespedesVivienda, precioNocheVivienda));
                         respuestaUsuario = IO.readln("Quieres confirmar la creación de la vivienda? (si/no): ");
 
                         //Comprobamos la respuesta para decidir si creamos o no la vivienda.
                         if (respuestaUsuario.equalsIgnoreCase("si") || respuestaUsuario.equalsIgnoreCase("s")) {
-                            propietarioLogeado.crearVivienda(nombreVivienda,localidadVivienda,direccionVivienda,maxHuespedesVivienda,precioNocheVivienda);
+                            propietarioLogeado.crearVivienda(nombreVivienda, localidadVivienda, direccionVivienda, maxHuespedesVivienda, precioNocheVivienda);
                             IO.println("La vivienda ha sido registrada con éxito.");
-                        }
-                        else IO.println("La operación ha sido abortada. No se ha creado ninguna vivienda.");
+                        } else IO.println("La operación ha sido abortada. No se ha creado ninguna vivienda.");
 
                         break;
                     case 4: //Ver las reservas de mis viviendas
@@ -1063,10 +1139,10 @@ void main() {
                         nochesFecha = Integer.parseInt(IO.readln("Introduce las noches totales: "));
 
                         //Creamos la fecha a partir de los datos
-                        fechaNoDisponibilidad = LocalDate.of(anioFecha,mesFecha,diaFecha);
+                        fechaNoDisponibilidad = LocalDate.of(anioFecha, mesFecha, diaFecha);
 
                         //Llamamos al metodo para establecer el periodo de no disponibilidad y guardamos el resultado.
-                        resultadoNoDisponibilidad = propietarioLogeado.establecerPeriodoNoDisponibilidad(fechaNoDisponibilidad,nochesFecha);
+                        resultadoNoDisponibilidad = propietarioLogeado.establecerPeriodoNoDisponibilidad(fechaNoDisponibilidad, nochesFecha);
                         //En funcion del resultado, le damos la información al usuario de lo que ha ocurrido.
 
                         //Se ha creado la reserva correctamente
@@ -1076,13 +1152,16 @@ void main() {
                         }
 
                         //No hay vivienda registrada. Nunca deberia cumplirse esta condición
-                        if (resultadoNoDisponibilidad == 1) IO.println("No tienes ninguna vivienda registrada. Ha ocurrido un error inesperado");
+                        if (resultadoNoDisponibilidad == 1)
+                            IO.println("No tienes ninguna vivienda registrada. Ha ocurrido un error inesperado");
 
                         //No hay reservas disponibles. Nunca deberia cumplirse esta condición
-                        if (resultadoNoDisponibilidad == 2) IO.println("No hay reservas disponibles. Ha ocurrido un error inesperado");
+                        if (resultadoNoDisponibilidad == 2)
+                            IO.println("No hay reservas disponibles. Ha ocurrido un error inesperado");
 
                         //Otros fallos. Nunca deberia cumplirse esta condición
-                        if (resultadoNoDisponibilidad == 3) IO.println("No se ha creado la reserva. Ha ocurrido un error inesperado");
+                        if (resultadoNoDisponibilidad == 3)
+                            IO.println("No se ha creado la reserva. Ha ocurrido un error inesperado");
 
 
                         break;
@@ -1095,7 +1174,7 @@ void main() {
                         do {
 
                             Utils.limpiaPantalla();
-                            op = Integer.parseInt(IO.readln(Menus.menuEditarPerfil())) ;
+                            op = Integer.parseInt(IO.readln(Menus.menuEditarPerfil()));
                             Utils.limpiaPantalla();
 
                             //Reiniciamos variable que controla cuando un dato se ha cambiado o se ha escrito "salir"
