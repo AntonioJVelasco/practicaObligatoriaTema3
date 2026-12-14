@@ -13,4 +13,24 @@ public class Utils {
     public static void pulseTeclaParaContinuar() {
         IO.readln("Pulse cualquier tecla para continuar.");
     }
+
+    //Metodo que simula el cálculo de buscar alojamientos con tiempo de espera
+    public static void mostrarBuscandoAlojamientos() {
+        IO.println();
+
+        IO.print("Buscando alojamientos");
+
+        for (int i = 0; i < 3; i++) {
+            try {
+                Thread.sleep(500);
+            } catch (InterruptedException e) {
+                throw new RuntimeException(e);
+            }
+            IO.print(".");
+        }
+
+        IO.println();
+        IO.println();
+    }
+
 }

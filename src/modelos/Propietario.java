@@ -130,7 +130,8 @@ public class Propietario {
 
     //Metodo que establece un periodo de no disponibilidad en una vivienda
     //Devuelve un int que tomará los siguientes valores:
-    // 0 -> Se ha creado la reserva     1 -> No hay vivienda registrada     2 -> No hay reservas disponibles    3 -> Otros fallos
+    // 0 -> Se ha creado la reserva     1 -> No hay vivienda registrada     2 -> No hay reservas disponibles
+    // 3 -> La reserva se solapa con una existente      4 -> Otros fallos
     public int establecerPeriodoNoDisponibilidad (LocalDate fechaEntrada,int noches) {
         //Comprobamos que haya una vivienda creada
         if (vivienda == null) return 1;
@@ -152,7 +153,7 @@ public class Propietario {
             vivienda.setReserva1(crearReservaNoDisponibilidad(fechaEntrada,noches));
             return 0;
         }
-        return 3;
+        return 4;
     }
 
     //Metodo que crea una reserva para un periodo de no disponibilidad
