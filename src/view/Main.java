@@ -367,13 +367,13 @@ void main() {
                   boolean hayReservas = false;
                   if (propietario1 == null && propietario2 == null) IO.println("No existen propietarios");
                   if (propietario1 != null && propietario1.getVivienda() != null) {
-                     Utils.limpiaPantalla();
+                     IO.println();
                      IO.println(propietario1.verReservas());
                      hayReservas = true;
                   }
 
                   if (propietario2 != null && propietario2.getVivienda() != null) {
-                     Utils.limpiaPantalla();
+                     IO.println();
                      IO.println(propietario2.verReservas());
                      hayReservas = true;
                   }
@@ -714,7 +714,8 @@ void main() {
 
                   //Comprobamos la vivienda del propietario 1
                   //Con numeroHuespedes dentro de rango
-                  if (numeroHuespedes <= propietario1.getVivienda().getNumeroMaxHuespedes()) {
+                  if (propietario1 != null && propietario1.getVivienda() != null &&
+                          numeroHuespedes <= propietario1.getVivienda().getNumeroMaxHuespedes()) {
                      if (reserva1Disponible && reserva2Disponible) {
                         IO.println(propietario1.verVivienda());
                         alojamientosDisponibilidadEncontrados++;
@@ -727,7 +728,7 @@ void main() {
                      }
                      else if (propietario1 != null && propietario1.getVivienda() != null) alojamiento1NoDisponible = true;
                   }
-                  else {  //Con menor numeroHuespedes (guardamos para pintar despues)
+                  else if ((propietario1 != null && propietario1.getVivienda() != null)) {  //Con menor numeroHuespedes (guardamos para pintar despues)
                      if (reserva1Disponible && reserva2Disponible) {
                         alojamiento1MenosHuespedes = true;
                      } else if (reserva1Disponible && !propietario1.getVivienda().getReserva2().seSolapanReservas(fechaEntrada, nochesEstancia)) {
@@ -739,7 +740,8 @@ void main() {
 
                   //Comprobamos la vivienda del propietario 2
                   //Con numeroHuespedes dentro de rango
-                  if (numeroHuespedes <= propietario2.getVivienda().getNumeroMaxHuespedes()) {
+                  if (propietario2 != null && propietario2.getVivienda() != null &&
+                          numeroHuespedes <= propietario2.getVivienda().getNumeroMaxHuespedes()) {
                      if (reserva3Disponible && reserva4Disponible) {
                         IO.println(propietario2.verVivienda());
                         alojamientosDisponibilidadEncontrados++;
@@ -752,7 +754,7 @@ void main() {
                      }
                      else if (propietario2 != null && propietario2.getVivienda() != null) alojamiento2NoDisponible = true;
                   }
-                  else { //Con menor numeroHuespedes (guardamos para pintar despues)
+                  else if (propietario2 != null && propietario2.getVivienda() != null) { //Con menor numeroHuespedes (guardamos para pintar despues)
                      if (reserva3Disponible && reserva4Disponible) {
                         alojamiento2MenosHuespedes = true;
                      } else if (reserva3Disponible && !propietario2.getVivienda().getReserva2().seSolapanReservas(fechaEntrada, nochesEstancia)) {
@@ -1277,41 +1279,90 @@ void main() {
                      break;
                   }
 
-                  //Ahora le pedimos la fecha de entrada al usuario y las noches de no disponibilidad
-                  IO.println("Introduce los datos necesarios para la fecha de entrada y las noches totales");
-                  anioFecha = Integer.parseInt(IO.readln("Introduce el año: "));
-                  mesFecha = Integer.parseInt(IO.readln("Introduce el mes: "));
-                  diaFecha = Integer.parseInt(IO.readln("Introduce el dia: "));
-                  nochesFecha = Integer.parseInt(IO.readln("Introduce las noches totales: "));
+                  //Pedimos la fecha de entrada al alojamiento y lo validamos
+                  do {
+                     String fechaString = IO.readln("Introduzca la fecha de inicio de la no disponibilidad (dd/mm/yyyy): ");
+                     fechaNoDisponibilidad = Validaciones.validarFecha(fechaString);
 
-                  //Creamos la fecha a partir de los datos
-                  fechaNoDisponibilidad = LocalDate.of(anioFecha, mesFecha, diaFecha);
+                     if (fechaNoDisponibilidad == null)
+                        IO.println("Fecha no válida. Escribe una fecha real en formato dd/mm/yyyy");
+                     else if (LocalDate.now().isAfter(fechaNoDisponibilidad))
+                        IO.println("La fecha introducida no puede ser anterior al día de hoy.");
 
-                  //Llamamos al metodo para establecer el periodo de no disponibilidad y guardamos el resultado.
-                  resultadoNoDisponibilidad = propietarioLogeado.establecerPeriodoNoDisponibilidad(fechaNoDisponibilidad, nochesFecha);
-                  //En funcion del resultado, le damos la información al usuario de lo que ha ocurrido.
+                  } while (fechaNoDisponibilidad == null || LocalDate.now().isAfter(fechaNoDisponibilidad));
 
-                  //Se ha creado la reserva correctamente
-                  if (resultadoNoDisponibilidad == 0) {
-                     IO.println("Se ha creado correctamente el periodo de no disponibilidad");
-                     IO.println("Puede consultarlo en 'ver las reservas de mis viviendas'");
+                  //Pedimos las noches de no disponibilidad
+                  do {
+                     nochesFecha = Integer.parseInt(IO.readln("Introduce las noches totales: "));
+
+                     if (nochesFecha <= 0) IO.println("Debes introducir una cantidad de noches positiva.");
+                  } while (nochesFecha <= 0);
+
+                  //Por ultimo comprobamos si va a haber solape de fechas con este periodo y la otra reserva existente
+                  if (propietarioLogeado.getVivienda().getReserva1() == null &&
+                          propietarioLogeado.getVivienda().getReserva2().seSolapanReservas(fechaNoDisponibilidad,nochesFecha)) {
+                     IO.println("El periodo se solapa con una reserva existente. Comprueba tus otras reservas");
+                     break;
+                  }
+                  if (propietarioLogeado.getVivienda().getReserva2() == null &&
+                          propietarioLogeado.getVivienda().getReserva1().seSolapanReservas(fechaNoDisponibilidad,nochesFecha)) {
+                     IO.println("El periodo se solapa con una reserva existente. Comprueba tus otras reservas");
+                     break;
                   }
 
-                  //No hay vivienda registrada. Nunca deberia cumplirse esta condición
-                  if (resultadoNoDisponibilidad == 1)
-                     IO.println("No tienes ninguna vivienda registrada. Ha ocurrido un error inesperado");
+                  //Finalmente le mostramos los datos para pedirle confirmación al propietario antes de crear la reserva
+                  DateTimeFormatter formatoFecha = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
-                  //No hay reservas disponibles. Nunca deberia cumplirse esta condición
-                  if (resultadoNoDisponibilidad == 2)
-                     IO.println("No hay reservas disponibles. Ha ocurrido un error inesperado");
+                  String infoVivienda = propietarioLogeado.getVivienda().getNombre() + " (ID: " +
+                          propietarioLogeado.getVivienda().getIdentificador() + ")";
 
-                  //Otros fallos. Nunca deberia cumplirse esta condición
-                  if (resultadoNoDisponibilidad == 3)
-                     IO.println("El periodo se solapa con una reserva existente. Comprueba tus otras reservas");
+                  IO.println("""
+                  ┌────────────────────────────────────────────────────────────────┐
+                  │ RESERVA - CONFIRMAR OPERACIÓN                                  │
+                  ├────────────────────┬───────────────────────────────────────────┤
+                  │ Vivienda           │ %-41s │
+                  ├────────────────────┼───────────────────────────────────────────┤
+                  │ Noches             │ %-41d │
+                  │ Entrada            │ %-41s │
+                  │ Salida             │ %-41s │
+                  ├────────────────────┴───────────────────────────────────────────┤
+                  │ PERIODO DE NO DISPONIBILIDAD                                   │
+                  └────────────────────────────────────────────────────────────────┘
+                  """.formatted(infoVivienda, nochesFecha, fechaNoDisponibilidad.format(formatoFecha),
+                          fechaNoDisponibilidad.plusDays(nochesFecha).format(formatoFecha)));
 
-                  //Otros fallos. Nunca deberia cumplirse esta condición
-                  if (resultadoNoDisponibilidad == 4)
-                     IO.println("No se ha creado la reserva. Ha ocurrido un error inesperado");
+                  respuestaUsuario = IO.readln("Quieres confirmar el periodo de no disponibilidad? (si/no): ");
+
+                  //Comprobamos la respuesta para decidir si creamos o no la reserva
+                  if (respuestaUsuario.equalsIgnoreCase("si") || respuestaUsuario.equalsIgnoreCase("s")) {
+
+                     //Llamamos al metodo para establecer el periodo de no disponibilidad y guardamos el resultado.
+                     resultadoNoDisponibilidad = propietarioLogeado.establecerPeriodoNoDisponibilidad(fechaNoDisponibilidad, nochesFecha);
+                     //En funcion del resultado, le damos la información al usuario de lo que ha ocurrido.
+
+                     //Se ha creado la reserva correctamente
+                     if (resultadoNoDisponibilidad == 0) {
+                        IO.println("Se ha creado correctamente el periodo de no disponibilidad.");
+                        IO.println("Puede consultarlo en 'ver las reservas de mis viviendas'.");
+                     }
+
+                     //No hay vivienda registrada. Nunca deberia cumplirse esta condición
+                     if (resultadoNoDisponibilidad == 1)
+                        IO.println("No tienes ninguna vivienda registrada. Ha ocurrido un error inesperado.");
+
+                     //No hay reservas disponibles. Nunca deberia cumplirse esta condición
+                     if (resultadoNoDisponibilidad == 2)
+                        IO.println("No hay reservas disponibles. Ha ocurrido un error inesperado.");
+
+                     //Otros fallos. Nunca deberia cumplirse esta condición
+                     if (resultadoNoDisponibilidad == 3)
+                        IO.println("El periodo se solapa con una reserva existente. Comprueba tus otras reservas.");
+
+                     //Otros fallos. Nunca deberia cumplirse esta condición
+                     if (resultadoNoDisponibilidad == 4)
+                        IO.println("No se ha creado la reserva. Ha ocurrido un error inesperado.");
+
+                  } else IO.println("La operación ha sido abortada. No se ha realizado la reserva.");
 
 
                   break;
