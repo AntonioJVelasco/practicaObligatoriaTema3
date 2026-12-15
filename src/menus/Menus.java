@@ -2,6 +2,9 @@ package menus;
 
 import modelos.Usuario;
 
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+
 public class Menus {
 
     //Menu principal
@@ -186,6 +189,7 @@ public class Menus {
                 Seleccione una opción:\s""";
     }
 
+    //Tabla que muestra la informacion del administrador
     public static String pintaAdministrador(String nombreAdmin, int telAdmin, String correoAdmin , String clave) {
         return """
             ┌────────────────────────────────────────────────────────────────┐
@@ -197,6 +201,34 @@ public class Menus {
             │ Clave              │ %-41s │
             └────────────────────┴───────────────────────────────────────────┘
             """.formatted("INFORMACION ADMINISTRADOR",nombreAdmin, correoAdmin,  telAdmin, clave );
+    }
+
+    //Menu para mostrar al usuario una reserva para pedirle confirmacion antes de crearla
+    public static String pintaReserva(String nombreUsuario, String nombreVivienda, int id, int noches, LocalDate fechaEntrada,
+                                      LocalDate fechaSalida, int numeroHuespedes, double precio) {
+        DateTimeFormatter formatoFecha = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+
+        String infoVivienda = nombreVivienda + " (ID: " + id + ")";
+
+        //Pinta para cuando es una reserva 'normal'
+        return """
+            ┌────────────────────────────────────────────────────────────────┐
+            │ CONFIRMACIÓN DE RESERVA                                        │
+            ├────────────────────┬───────────────────────────────────────────┤
+            │ Usuario            │ %-41s │
+            │ Vivienda           │ %-41s │
+            ├────────────────────┼───────────────────────────────────────────┤
+            │ Noches             │ %-41d │
+            │ Entrada            │ %-41s │
+            │ Salida             │ %-41s │
+            │ Huéspedes          │ %-41d │
+            ├────────────────────┼───────────────────────────────────────────┤
+            │ Precio total       │ %-41s │
+            └────────────────────┴───────────────────────────────────────────┘
+            
+            Desea confirmar la reserva (si/no):\s
+            """.formatted(nombreUsuario, infoVivienda, noches, fechaEntrada.format(formatoFecha),
+                fechaSalida.format(formatoFecha), numeroHuespedes, String.format("%,.2f €",precio));
     }
 }
 
