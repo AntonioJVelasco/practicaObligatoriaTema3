@@ -1,6 +1,10 @@
 package menus;
 
 import modelos.Usuario;
+import modelos.Vivienda;
+
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
@@ -203,13 +207,13 @@ public class Menus {
     }
 
     public static String pintaReserva(String nombreUsuario, String nombreVivienda, int id, int noches, LocalDate fechaEntrada,
-                                      LocalDate fechaSalida, int numeroHuespedes, double precio) {
+                               LocalDate fechaSalida, int numeroHuespedes, double precio) {
         DateTimeFormatter formatoFecha = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
         String infoVivienda = nombreVivienda + " (ID: " + id + ")";
 
         //Pinta para cuando es una reserva 'normal'
-        return """
+            return """
             ┌────────────────────────────────────────────────────────────────┐
             │ CONFIRMACIÓN DE RESERVA                                        │
             ├────────────────────┬───────────────────────────────────────────┤
@@ -226,7 +230,7 @@ public class Menus {
             
             Desea confirmar la reserva (si/no):\s
             """.formatted(nombreUsuario, infoVivienda, noches, fechaEntrada.format(formatoFecha),
-                fechaSalida.format(formatoFecha), numeroHuespedes, String.format("%,.2f €",precio));
+                    fechaSalida.format(formatoFecha), numeroHuespedes, String.format("%,.2f €",precio));
     }
 }
 
