@@ -35,13 +35,19 @@ void main() {
       IO.println("Creando los datos de prueba...");
       usuario1 = new Usuario("Antonio Velasco", "antonio@gmail.com", "1234", 666555444);
       propietario1 = new Propietario("Carlos Barroso", "carlos@gmail.com", "1234", 666777888);
-      propietario1.crearVivienda("Casa", "Martos", "Calle sin nombre", 5, 40);
+      propietario1.crearVivienda("Piso", "Martos", "Av Europa", 5, 150);
       usuario1.crearReserva(4, LocalDate.now(), 4, propietario1.getVivienda());
+      propietario2 = new Propietario("Antonio Toranzo", "toranzo@gmail.com", "1234", 661771881);
+      propietario2.crearVivienda("Casa", "Martos", "Av Moris", 7, 320);
+
       IO.println("Datos de prueba: ");
       IO.println(usuario1.pintaSimulacion());
       IO.println(propietario1.pintaSimulacion());
       IO.println(propietario1.verVivienda());
+      IO.println(propietario2.pintaSimulacion());
+      IO.println(propietario2.verVivienda());
       IO.println(propietario1.verReservas());
+
       IO.println("""
               ╔════════════════════════════════════════════╗
               ║          INFORMACION ADMINISTRADOR         ║   
@@ -368,21 +374,20 @@ void main() {
                   } while (op != 3);
                   break;
                case 3: //Ver todas las reservas de viviendas
-                  boolean hayReservas = false;
                   if (propietario1 == null && propietario2 == null) IO.println("No existen propietarios");
+
                   if (propietario1 != null && propietario1.getVivienda() != null) {
-                     IO.println();
+                     IO.println("Propietario %d %s:".formatted(propietario1.getIdentificador(),propietario1.getNombre()));
                      IO.println(propietario1.verReservas());
-                     hayReservas = true;
                   }
+
+                  IO.println();
 
                   if (propietario2 != null && propietario2.getVivienda() != null) {
-                     IO.println();
+                     IO.println("Propietario %d %s:".formatted(propietario2.getIdentificador(),propietario2.getNombre()));
                      IO.println(propietario2.verReservas());
-                     hayReservas = true;
                   }
 
-                  if (!hayReservas) IO.println("No hay reserva registrada");
                   break;
                case 4: //Cancelar una reserva
 
@@ -394,6 +399,15 @@ void main() {
                   if (usuario1 == null && usuario2 == null) {
                      IO.println("No hay usuarios registrados en el sistema.");
                      break;
+                  }
+
+                  if (usuario1 != null) {
+                     IO.println();
+                     IO.println(usuario1.pinta());
+                  }
+                  if (usuario2 != null) {
+                     IO.println();
+                     IO.println(usuario2.pinta());
                   }
 
                   //Pedimos el ID del usuario.
@@ -697,8 +711,13 @@ void main() {
 
                   //Ahora preparamos algunas variables para la busqueda de alojamientos
                   int alojamientosDisponibilidadEncontrados = 0;
+                  //Controlamos que alojamientos van a ser reservables por el usuario (cumplan todos los requisitos)
+                  boolean alojamiento1Reservable = false;
+                  boolean alojamiento2Reservable = false;
+                  //Controlamos si hay alojamientos en la zona, pero que no estan disponibles en esas fechas
                   boolean alojamiento1NoDisponible = false;
                   boolean alojamiento2NoDisponible = false;
+                  //Controlamos si hay alojamientos en la zona, pero que tienen un max de huespedes menor
                   boolean alojamiento1MenosHuespedes = false;
                   boolean alojamiento2MenosHuespedes = false;
                   Reserva reservaConsulta;
@@ -721,21 +740,26 @@ void main() {
 
                   //Pintamos alojamientos con disponibilidad
 
+                  IO.println("Alojamientos con disponibilidad:");
                   //Comprobamos la vivienda del propietario 1
                   //Con numeroHuespedes dentro de rango
                   if (propietario1 != null && propietario1.getVivienda() != null &&
                           numeroHuespedes <= propietario1.getVivienda().getNumeroMaxHuespedes()) {
                      if (reserva1Disponible && reserva2Disponible) {
+                        alojamiento1Reservable = true;
                         IO.println(propietario1.verVivienda());
                         alojamientosDisponibilidadEncontrados++;
                      } else if (reserva1Disponible && !propietario1.getVivienda().getReserva2().seSolapanReservas(fechaEntrada, nochesEstancia)) {
+                        alojamiento1Reservable = true;
                         IO.println(propietario1.verVivienda());
                         alojamientosDisponibilidadEncontrados++;
                      } else if (reserva2Disponible && !propietario1.getVivienda().getReserva1().seSolapanReservas(fechaEntrada, nochesEstancia)) {
+                        alojamiento1Reservable = true;
                         IO.println(propietario1.verVivienda());
                         alojamientosDisponibilidadEncontrados++;
                      }
-                     else if (propietario1 != null && propietario1.getVivienda() != null) alojamiento1NoDisponible = true;
+                     else if (propietario1 != null && propietario1.getVivienda() != null && (reserva1Disponible || reserva2Disponible))
+                        alojamiento1NoDisponible = true;
                   }
                   else if ((propietario1 != null && propietario1.getVivienda() != null)) {  //Con menor numeroHuespedes (guardamos para pintar despues)
                      if (reserva1Disponible && reserva2Disponible) {
@@ -752,16 +776,20 @@ void main() {
                   if (propietario2 != null && propietario2.getVivienda() != null &&
                           numeroHuespedes <= propietario2.getVivienda().getNumeroMaxHuespedes()) {
                      if (reserva3Disponible && reserva4Disponible) {
+                        alojamiento2Reservable = true;
                         IO.println(propietario2.verVivienda());
                         alojamientosDisponibilidadEncontrados++;
                      } else if (reserva3Disponible && !propietario2.getVivienda().getReserva2().seSolapanReservas(fechaEntrada, nochesEstancia)) {
+                        alojamiento2Reservable = true;
                         IO.println(propietario2.verVivienda());
                         alojamientosDisponibilidadEncontrados++;
                      } else if (reserva4Disponible && !propietario2.getVivienda().getReserva1().seSolapanReservas(fechaEntrada, nochesEstancia)) {
+                        alojamiento2Reservable = true;
                         IO.println(propietario2.verVivienda());
                         alojamientosDisponibilidadEncontrados++;
                      }
-                     else if (propietario2 != null && propietario2.getVivienda() != null) alojamiento2NoDisponible = true;
+                     else if (propietario2 != null && propietario2.getVivienda() != null && (reserva1Disponible || reserva2Disponible))
+                        alojamiento2NoDisponible = true;
                   }
                   else if (propietario2 != null && propietario2.getVivienda() != null) { //Con menor numeroHuespedes (guardamos para pintar despues)
                      if (reserva3Disponible && reserva4Disponible) {
@@ -792,6 +820,55 @@ void main() {
                      if (alojamiento1MenosHuespedes) IO.println(propietario1.verVivienda());
                      if (alojamiento2MenosHuespedes) IO.println(propietario2.verVivienda());
                   }
+
+                  //Ahora le pedimos al usuario que vivienda quiere reservar entre las que hay disponibles
+                  if (alojamientosDisponibilidadEncontrados == 0) {
+                     IO.println("No puedes realizar una reserva al no haber alojamientos disponibles");
+                     IO.println("Pruebe de nuevo con otros datos de busqueda");
+                  }
+                  else {
+
+                     int idAlojamientoReserva;
+                     boolean finOperacionReservar = false;
+                     int reservaElegida;
+                     do {
+
+                        reservaElegida = 0;
+                        respuestaUsuario = IO.readln("Introduce la ID del alojamiento que desea reservar" +
+                                "o 'salir' para cancelar: ");
+                        if (respuestaUsuario.equalsIgnoreCase("salir")) {
+                           IO.println("Operación abortada. Volviendo al menú");
+                           finOperacionReservar = true;
+                        }
+                        else {
+                           idAlojamientoReserva = Integer.parseInt(respuestaUsuario);
+                           //Comprobamos si coincide con una id de alojamiento disponible
+                           if (alojamiento1Reservable && idAlojamientoReserva == propietario1.getVivienda().getIdentificador()) reservaElegida = 1;
+                           else if (alojamiento2Reservable && idAlojamientoReserva == propietario2.getVivienda().getIdentificador()) reservaElegida = 2;
+                           else IO.println("El ID introducido no coincide con ninguna propiedad disponible.");
+                        }
+
+                     } while (!finOperacionReservar && reservaElegida == 0);
+
+                     if (!finOperacionReservar) {
+                        Vivienda viviendaReserva = null;
+                        if (reservaElegida == 1) viviendaReserva = propietario1.getVivienda();
+                        if (reservaElegida == 2) viviendaReserva = propietario2.getVivienda();
+                        String confirmarReserva = IO.readln(Menus.pintaReserva(usuarioLogeado.getNombre(),viviendaReserva.getNombre(),
+                                viviendaReserva.getIdentificador(),nochesEstancia,fechaEntrada,fechaSalida,numeroHuespedes,
+                                nochesEstancia * viviendaReserva.getPrecioNoche()));
+                        if (confirmarReserva.equalsIgnoreCase("s") || confirmarReserva.equalsIgnoreCase("si")) {
+                           usuarioLogeado.crearReserva(nochesEstancia,fechaEntrada,numeroHuespedes,viviendaReserva);
+                           IO.println("La reserva se ha realizado correctamente.");
+                        }
+
+
+                        else
+                           IO.println("Se ha abortado la reserva. Volviendo al menú principal");
+                     }
+                  }
+
+
 
 
                   break;
