@@ -32,5 +32,18 @@ public class Utils {
         IO.println();
         IO.println();
     }
+    public static void tiempoEsperaSimulacion (){
+
+        for (int i = 0; i < 3; i++) {
+            try {
+                Thread.sleep(500);
+            }catch (InterruptedException e){
+                throw new RuntimeException(e);
+            }
+            IO.print(".");
+
+        }
+        IO.println();
+    }
 
 }

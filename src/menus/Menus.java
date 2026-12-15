@@ -104,32 +104,33 @@ public class Menus {
     //Menu de registro
     public static String mostrarMenuRegistro() {
         return """
-            ╔════════════════════════════════════════════╗
-            ║               MENÚ REGISTRO                ║
-            ╠════════════════════════════════════════════╣
-            ║                                            ║
-            ║    [1]  Registrar un usuario               ║
-            ║    [2]  Registrar un propietario           ║
-            ║                                            ║
-            ║────────────────────────────────────────────║
-            ║    [3]  Salir                              ║
-            ╚════════════════════════════════════════════╝
-            Seleccione una opción:\s""";
+                ╔════════════════════════════════════════════╗
+                ║               MENÚ REGISTRO                ║
+                ╠════════════════════════════════════════════╣
+                ║                                            ║
+                ║    [1]  Registrar un usuario               ║
+                ║    [2]  Registrar un propietario           ║
+                ║                                            ║
+                ║────────────────────────────────────────────║
+                ║    [3]  Salir                              ║
+                ╚════════════════════════════════════════════╝
+                Seleccione una opción:\s""";
     }
+
     //Menu que muestra los usuarios/propietarios registrados.
-    public static String mostrarUsuariosRegistrados () {
+    public static String mostrarUsuariosRegistrados() {
         return """
-            ╔════════════════════════════════════════════╗
-            ║             MENÚ ADMINISTRADOR             ║
-            ╠════════════════════════════════════════════╣
-            ║                                            ║
-            ║    [1]  Ver usuarios Registrados.          ║
-            ║    [2]  Ver propietarios registrados.      ║
-            ║                                            ║
-            ║────────────────────────────────────────────║
-            ║    [3]  Salir                              ║
-            ╚════════════════════════════════════════════╝
-            Seleccione una opción:\s""";
+                ╔════════════════════════════════════════════╗
+                ║             MENÚ ADMINISTRADOR             ║
+                ╠════════════════════════════════════════════╣
+                ║                                            ║
+                ║    [1]  Ver usuarios Registrados.          ║
+                ║    [2]  Ver propietarios registrados.      ║
+                ║                                            ║
+                ║────────────────────────────────────────────║
+                ║    [3]  Salir                              ║
+                ╚════════════════════════════════════════════╝
+                Seleccione una opción:\s""";
     }
 
     public static String menuPerfilAdministrador() {
@@ -147,41 +148,55 @@ public class Menus {
                 ╚════════════════════════════════════════════╝
                 Seleccione una opción:\s""";
     }
+
     //Menu que muestra las opciones para editar una vivienda de un propietario
     public static String menuEditarViviendas() {
         return """
-            ╔═══════════════════════════════════════════════╗
-            ║            EDITAR MIS VIVIENDAS               ║
-            ╠═══════════════════════════════════════════════╣
-            ║                                               ║
-            ║    [1]  Cambiar nombre                        ║
-            ║    [2]  Cambiar localidad                     ║
-            ║    [3]  Cambiar dirección                     ║
-            ║    [4]  Cambiar número máx de huespedes       ║
-            ║    [5]  Cambiar precio por noche              ║
-            ║                                               ║
-            ║───────────────────────────────────────────────║
-            ║    [6]  Salir                                 ║
-            ╚═══════════════════════════════════════════════╝
-            Seleccione una opción:\s""";
+                ╔═══════════════════════════════════════════════╗
+                ║            EDITAR MIS VIVIENDAS               ║
+                ╠═══════════════════════════════════════════════╣
+                ║                                               ║
+                ║    [1]  Cambiar nombre                        ║
+                ║    [2]  Cambiar localidad                     ║
+                ║    [3]  Cambiar dirección                     ║
+                ║    [4]  Cambiar número máx de huespedes       ║
+                ║    [5]  Cambiar precio por noche              ║
+                ║                                               ║
+                ║───────────────────────────────────────────────║
+                ║    [6]  Salir                                 ║
+                ╚═══════════════════════════════════════════════╝
+                Seleccione una opción:\s""";
     }
 
     //Menu que muestra las opciones para editar una vivienda de un propietario
     public static String menuEditarPerfil() {
         return """
-            ╔═══════════════════════════════════════════════╗
-            ║              EDITAR MI PERFIL                 ║
-            ╠═══════════════════════════════════════════════╣
-            ║                                               ║
-            ║    [1]  Cambiar nombre                        ║
-            ║    [2]  Cambiar email                         ║
-            ║    [3]  Cambiar clave                         ║
-            ║    [4]  Cambiar teléfono                      ║
-            ║                                               ║
-            ║───────────────────────────────────────────────║
-            ║    [5]  Salir                                 ║
-            ╚═══════════════════════════════════════════════╝
-            Seleccione una opción:\s""";
+                ╔═══════════════════════════════════════════════╗
+                ║              EDITAR MI PERFIL                 ║
+                ╠═══════════════════════════════════════════════╣
+                ║                                               ║
+                ║    [1]  Cambiar nombre                        ║
+                ║    [2]  Cambiar email                         ║
+                ║    [3]  Cambiar clave                         ║
+                ║    [4]  Cambiar teléfono                      ║
+                ║                                               ║
+                ║───────────────────────────────────────────────║
+                ║    [5]  Salir                                 ║
+                ╚═══════════════════════════════════════════════╝
+                Seleccione una opción:\s""";
+    }
+
+    public static String pintaAdministrador(String nombreAdmin, int telAdmin, String correoAdmin , String clave) {
+        return """
+            ┌────────────────────────────────────────────────────────────────┐
+            │ %-62s │
+            ├────────────────────┬───────────────────────────────────────────┤
+            │ Nombre             │ %-41s │
+            │ Email              │ %-41s │
+            │ Teléfono           │ %-41d │
+            │ Clave              │ %-41s │
+            └────────────────────┴───────────────────────────────────────────┘
+            """.formatted("INFORMACION ADMINISTRADOR",nombreAdmin, correoAdmin,  telAdmin, clave );
     }
 }
 
