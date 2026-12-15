@@ -120,7 +120,7 @@ public class Menus {
     public static String mostrarUsuariosRegistrados () {
         return """
             ╔════════════════════════════════════════════╗
-            ║               MENÚ ADMINISTRADOR           ║
+            ║             MENÚ ADMINISTRADOR             ║
             ╠════════════════════════════════════════════╣
             ║                                            ║
             ║    [1]  Ver usuarios Registrados.          ║
@@ -138,16 +138,14 @@ public class Menus {
                 ║           MENÚ ADMINISTRADOR               ║
                 ╠════════════════════════════════════════════╣
                 ║                                            ║
-                ║    [1]  Nombre.                            ║
-                ║    [2]  Correo.                            ║
-                ║    [3]  Telefono.                          ║
-                ║    [4]  Clave.                             ║
+                ║    [1]  Modificar nombre.                  ║
+                ║    [2]  Modificar correo.                  ║
+                ║    [3]  Modificar teléfono.                ║
+                ║    [4]  Modificar clave.                   ║
                 ║────────────────────────────────────────────║
                 ║    [5]  Salir                              ║
                 ╚════════════════════════════════════════════╝
-                Seleccione un Campo que quieras modificar:\\s""\"
-                
-                """;
+                Seleccione una opción:\s""";
     }
     //Menu que muestra las opciones para editar una vivienda de un propietario
     public static String menuEditarViviendas() {

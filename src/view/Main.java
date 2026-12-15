@@ -126,7 +126,6 @@ void main() {
                   IO.println("La opción introducida no es correcta.\n");
                   Utils.pulseTeclaParaContinuar();
                }
-               ;
 
             } while (tipoDeRegistro != 1 && tipoDeRegistro != 2 && tipoDeRegistro != 3);
 
@@ -168,22 +167,33 @@ void main() {
                //Pedimos un correo y lo validamos
                boolean emailValido = false;
                do {
-                  IO.println("Para salir del proceso de registro escribe Salir.");
-                  emailUsuario = IO.readln("Introduce tu email: ");
+                  emailUsuario = IO.readln("Introduce tu email o 'salir': ");
+
+                  //Comprobamos si ha introducido salir
                   if (emailUsuario.equalsIgnoreCase("Salir")) {
                      IO.println("Abandonando el proceso de registro");
                      esRegistroPosible = false;
                      emailValido = true;
+                     //Comprobamos si el correo introducido es válido
                   } else if (!Validaciones.validarCorreo(emailUsuario)) {
                      IO.println("El email introducido no es un email de registro válido. Pruebe con otro distino");
-                  } //Pasamos los usuarios y propietrios al metodo estático para que pueda comparar con los correso de los mismos
-                  else if (!Validaciones.esCorreoNoRepetido(emailUsuario, usuario1, usuario2, propietario1, propietario2)) {
-                     IO.println();
-                     IO.println("El correo indicado ya está registrado en el sistema");
-                     IO.println("Revisa si el correo  es correcto o ya se había registrado anteriormente");
-                  } else {
+
+                  } //Comprobamos si el correo ya está registrado por otra persona
+                  else {
                      emailValido = true;
+                     if (usuario1 != null && emailUsuario.equalsIgnoreCase(usuario1.getEmail())) emailValido = false;
+                     if (usuario2 != null && emailUsuario.equalsIgnoreCase(usuario2.getEmail())) emailValido = false;
+                     if (propietario1 != null && emailUsuario.equalsIgnoreCase(propietario1.getEmail())) emailValido = false;
+                     if (propietario2 != null && emailUsuario.equalsIgnoreCase(propietario2.getEmail())) emailValido = false;
+
+                     //Si está repetido se lo indicamos al usuario
+                     if (!emailValido) {
+                        IO.println();
+                        IO.println("El correo indicado ya está registrado en el sistema");
+                        IO.println("Revisa si el correo es correcto o ya se había registrado anteriormente");
+                     }
                   }
+
                } while (!emailValido);
             }
 
@@ -193,8 +203,7 @@ void main() {
                boolean nombreListo = false;
                //Pedimos un nombre y lo validamos
                do {
-                  IO.println("Para salir del proceso de registro escribe salir.");
-                  nombreUsuario = IO.readln("Introduce un nombre: ");
+                  nombreUsuario = IO.readln("Introduce un nombre o 'salir': ");
 
                   if (nombreUsuario.equalsIgnoreCase("Salir")) {
                      nombreListo = true;
@@ -212,8 +221,7 @@ void main() {
                boolean claveLista = false;
                String comprobacionClave = "";
                do {
-                  IO.println("Para salir del proceso escribe salir.");
-                  claveUsuario = IO.readln("Introduce tu clave: ");
+                  claveUsuario = IO.readln("Introduce tu clave o 'salir': ");
                   if (claveUsuario.equalsIgnoreCase("Salir")) {
                      IO.println("Abandonando el proceso");
                      esRegistroPosible = false;
@@ -221,7 +229,7 @@ void main() {
                   } else if (!Validaciones.validarClave(claveUsuario)) {
                      IO.println("La clave introducida no es valida. Prueba con otra distina");
                   } else {
-                     comprobacionClave = IO.readln("Introduce de nuevo la clave: ");
+                     comprobacionClave = IO.readln("Introduce de nuevo la clave o 'salir': ");
                      if (comprobacionClave.equalsIgnoreCase("Salir")) {
                         IO.println("Abandonado el proceso de registro");
                         esRegistroPosible = false;
@@ -238,8 +246,7 @@ void main() {
             if (esRegistroPosible) {
                boolean telefonoListo = false;
                do {
-                  IO.println("Para salir del proceso escribe salir");
-                  String stringTelefono = IO.readln("Introduce tu número de teléfono: ");
+                  String stringTelefono = IO.readln("Introduce tu número de teléfono o 'salir': ");
                   if (stringTelefono.equals("Salir")) {
                      IO.println("Abandonando el proceso de registro");
                      telefonoListo = true;
@@ -329,11 +336,11 @@ void main() {
                            if (usuario1 == null && usuario2 == null)
                               IO.println("No hay ningún usuario registrado");
                            if (usuario1 != null) {
-                              Utils.limpiaPantalla();
+                              IO.println();
                               IO.println(usuario1.pinta());
                            }
                            if (usuario2 != null) {
-                              Utils.limpiaPantalla();
+                              IO.println();
                               IO.println(usuario2.pinta());
                            }
                            break;
@@ -342,11 +349,11 @@ void main() {
                            if (propietario1 == null && propietario2 == null)
                               IO.println("No hay ningún propietario registrado");
                            if (propietario1 != null) {
-                              Utils.limpiaPantalla();
+                              IO.println();
                               IO.println(propietario1.pinta());
                            }
                            if (propietario2 != null) {
-                              Utils.limpiaPantalla();
+                              IO.println();
                               IO.println(propietario2.pinta());
                            }
                            break;
@@ -356,11 +363,8 @@ void main() {
                            IO.println("Opción no valida");
                            break;
                      }
-                     if (op != 3) {
-                        IO.println();
-                        Utils.pulseTeclaParaContinuar();
-                        Utils.limpiaPantalla();
-                     }
+                     if (op != 3) Utils.pulseTeclaParaContinuar();
+
                   } while (op != 3);
                   break;
                case 3: //Ver todas las reservas de viviendas
@@ -458,9 +462,9 @@ void main() {
                           ║          INFORMACION ADMINISTRADOR         ║
                           ╠════════════════════════════════════════════╣
                           ║                                            ║
-                          ║   Nombre del administrador: %s            ║
-                          ║   Teléfono del administrador: %d    ║
-                          ║   Correo del administrador: %s ║
+                          ║   Nombre: %-20s             ║
+                          ║   Teléfono: %9d                      ║
+                          ║   Correo: %-20s             ║
                           ║                                            ║
                           ╚════════════════════════════════════════════╝
                           """.formatted(nombreAdmin, telAdmin, correoAdmin));
@@ -506,8 +510,13 @@ void main() {
 
                               if (Validaciones.validarCorreo(correoNuevoAdministrador)) {
                                  //Ahora comprobamos que el nuevo correo no esté registrado en nuestro sistema.
+                                 boolean emailValido = true;
+                                 if (usuario1 != null && emailUsuario.equalsIgnoreCase(usuario1.getEmail())) emailValido = false;
+                                 if (usuario2 != null && emailUsuario.equalsIgnoreCase(usuario2.getEmail())) emailValido = false;
+                                 if (propietario1 != null && emailUsuario.equalsIgnoreCase(propietario1.getEmail())) emailValido = false;
+                                 if (propietario2 != null && emailUsuario.equalsIgnoreCase(propietario2.getEmail())) emailValido = false;
 
-                                 if (Validaciones.esCorreoNoRepetido(correoNuevoAdministrador, usuario1, usuario2, propietario1, propietario2)) {
+                                 if (emailValido) {
                                     //Si no está pedimos al usuario que repita el correo para confirmar.
                                     repCorreoNuevoAdministrador = IO.readln("Introduce de nuevo el correo: ");
                                     if (correoNuevoAdministrador.equalsIgnoreCase(repCorreoNuevoAdministrador)) {

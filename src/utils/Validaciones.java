@@ -3,23 +3,12 @@ package utils;
 import modelos.Propietario;
 import modelos.Usuario;
 
+import java.io.IO;
 import java.time.DateTimeException;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 public class Validaciones {
-
-    //Metodo que comprueba que un correo no esté ya registrado en el sistema
-    public static boolean esCorreoNoRepetido(String correo, Usuario usuario1, Usuario usuario2,
-                                             Propietario propietario1, Propietario propietario2) {
-
-        if (usuario1 != null && correo.equalsIgnoreCase(usuario1.getEmail())) return false;
-        if (usuario2 != null && correo.equalsIgnoreCase(usuario2.getEmail())) return false;
-        if (propietario1 != null && correo.equalsIgnoreCase(propietario1.getEmail())) return false;
-        if (propietario2 != null && correo.equalsIgnoreCase(propietario2.getEmail())) return false;
-
-        return true;
-    }
 
     //Metodo que valida un correo (usuario o propietario)
     public static boolean validarCorreo(String correo) {
