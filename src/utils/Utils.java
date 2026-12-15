@@ -1,7 +1,5 @@
 package utils;
 
-import java.io.IO;
-
 public class Utils {
 
     //Metodo que limpia la pantalla

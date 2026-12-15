@@ -3,7 +3,6 @@ package utils;
 import modelos.Propietario;
 import modelos.Usuario;
 
-import java.io.IO;
 import java.time.DateTimeException;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
