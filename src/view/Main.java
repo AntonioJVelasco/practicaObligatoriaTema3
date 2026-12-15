@@ -31,36 +31,22 @@ void main() {
 
    respuestaUsuarioSimulacion = IO.readln("Quieres usar datos de prueba? (si/no) ");
 
-   if (respuestaUsuarioSimulacion.equalsIgnoreCase("si") || respuestaUsuarioSimulacion.equalsIgnoreCase("s")) {
-      IO.println("Creando los datos de prueba...");
-      usuario1 = new Usuario("Antonio Velasco", "antonio@gmail.com", "1234", 666555444);
-      propietario1 = new Propietario("Carlos Barroso", "carlos@gmail.com", "1234", 666777888);
-      propietario1.crearVivienda("Piso", "Martos", "Av Europa", 5, 150);
-      usuario1.crearReserva(4, LocalDate.now(), 4, propietario1.getVivienda());
-      propietario2 = new Propietario("Antonio Toranzo", "toranzo@gmail.com", "1234", 661771881);
-      propietario2.crearVivienda("Casa", "Martos", "Av Moris", 7, 320);
+    if (respuestaUsuarioSimulacion.equalsIgnoreCase("si") || respuestaUsuarioSimulacion.equalsIgnoreCase("s")) {
 
-      IO.println("Datos de prueba: ");
-      IO.println(usuario1.pintaSimulacion());
-      IO.println(propietario1.pintaSimulacion());
-      IO.println(propietario1.verVivienda());
-      IO.println(propietario2.pintaSimulacion());
-      IO.println(propietario2.verVivienda());
-      IO.println(propietario1.verReservas());
-
-      IO.println("""
-              ╔════════════════════════════════════════════╗
-              ║          INFORMACION ADMINISTRADOR         ║   
-              ╠════════════════════════════════════════════╣
-              ║                                            ║
-              ║    Nombre: %s.                           ║
-              ║    Correo: %s.                 ║
-              ║    Clave: %s.                            ║
-              ╚════════════════════════════════════════════╝
-              """.formatted(nombreAdmin, correoAdmin, claveAdmin));
-
-   }
-   Utils.pulseTeclaParaContinuar();
+        IO.print("Creando los datos de prueba");
+        Utils.tiempoEsperaSimulacion();
+        usuario1 = new Usuario("Antonio Velasco", "antonio@gmail.com", "1234", 666555444);
+        propietario1 = new Propietario("Carlos Barroso", "carlos@gmail.com", "1234", 666777888);
+        propietario1.crearVivienda("Casa", "Martos", "Calle sin nombre", 5, 40);
+        usuario1.crearReserva(4, LocalDate.now(), 4, propietario1.getVivienda());
+        IO.println("Datos de prueba: ");
+        IO.println(usuario1.pintaSimulacion());
+        IO.println(propietario1.pintaSimulacion());
+        IO.println(propietario1.verVivienda());
+        IO.println(propietario1.verReservas());
+        IO.println(Menus.pintaAdministrador(nombreAdmin, telAdmin, correoAdmin, claveAdmin));
+    }
+    Utils.pulseTeclaParaContinuar();
 
 
    //Bucle principal que encierra el programa completo.
